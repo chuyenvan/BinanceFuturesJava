@@ -1,0 +1,566 @@
+{
+ "prereg": "docs/prereg/PREREG_B4_1129.md@609921f4",
+ "prereg_sha256": "019071101777ba04a0f21ee3f3a1a680049d42466101f8eb54fe952e6fc87a85",
+ "criteria": "PREREG_B4 muc 2",
+ "parity_ok": {
+  "A1": true,
+  "S7": true
+ },
+ "rows": {
+  "T15G2|A1": {
+   "tag": "b4-T15G2-a1",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 148261.0,
+   "years": 4.498288843258043,
+   "cagr": 37.84061269826806,
+   "maxdd": -20.038328700193752,
+   "calmar": 1.8884116167783083,
+   "year_ret": {
+    "2022": 4.807736800703344,
+    "2023": 76.52980132450331,
+    "2024": 39.763405362144866,
+    "2025": 32.653042964765675
+   },
+   "n_trades": 3337,
+   "pnl_total": 113261.54632076302,
+   "pnl_per_trade": 33.94112865470873,
+   "win_pct": 67.36589751273598,
+   "pnl_year": {
+    "2022": 2078.5836809259954,
+    "2023": 36530.11091221002,
+    "2024": 29935.289021650016,
+    "2025": 36495.347095399986
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 1350,
+    "STOP_MARKET_DONE": 1987
+   },
+   "u_proxy_mean": 0.10743212198059524,
+   "u_proxy_max": 0.60041086149227,
+   "cluster": {
+    "n_cum": 3261,
+    "n_leg": 3337,
+    "hold_h_mean": 105.56709087191953,
+    "cap_cum_mean": 960.1700427598901,
+    "legs_per_cum": {
+     "1": 3201,
+     "2": 47,
+     "3": 10,
+     "4": 3
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 1299,
+     "STOP_MARKET_DONE": 1962
+    },
+    "funding_sum": -4061.4898250808496,
+    "n_cum_leg2": 60,
+    "leg2_drop_median_pct": -52.45539177657099,
+    "leg2_drop_max_pct": -50.0,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": null
+  },
+  "T15G2|S7": {
+   "tag": "b4-T15G2-s7",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 147922.0,
+   "years": 4.498288843258043,
+   "cagr": 37.77048507619569,
+   "maxdd": -19.948186528497413,
+   "calmar": 1.8934295116118876,
+   "year_ret": {
+    "2022": 8.72097086021757,
+    "2023": 71.99571505088377,
+    "2024": 40.637028363582004,
+    "2025": 31.018051053125717
+   },
+   "n_trades": 3334,
+   "pnl_total": 112922.83010841707,
+   "pnl_per_trade": 33.870075017521614,
+   "win_pct": 66.8866226754649,
+   "pnl_year": {
+    "2022": 3743.36730888,
+    "2023": 35368.10070588,
+    "2024": 30859.323012070025,
+    "2025": 35020.12550520001
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 1365,
+    "STOP_MARKET_DONE": 1969
+   },
+   "u_proxy_mean": 0.10799539492556592,
+   "u_proxy_max": 0.6040357890729107,
+   "cluster": {
+    "n_cum": 3258,
+    "n_leg": 3334,
+    "hold_h_mean": 106.28615203601268,
+    "cap_cum_mean": 956.8973135042977,
+    "legs_per_cum": {
+     "1": 3197,
+     "2": 48,
+     "3": 11,
+     "4": 2
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 1315,
+     "STOP_MARKET_DONE": 1943
+    },
+    "funding_sum": -3962.803387633862,
+    "n_cum_leg2": 61,
+    "leg2_drop_median_pct": -52.45539177657099,
+    "leg2_drop_max_pct": -50.0,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": null
+  },
+  "D10J|A1": {
+   "tag": "b4-D10J-a1",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 173415.0,
+   "years": 4.498288843258043,
+   "cagr": 42.727393194825595,
+   "maxdd": -20.44113929384006,
+   "calmar": 2.0902647636524594,
+   "year_ret": {
+    "2022": 2.909985967656592,
+    "2023": 90.31652360515021,
+    "2024": 63.24054498473104,
+    "2025": 24.77425296619011
+   },
+   "n_trades": 4470,
+   "pnl_total": 138415.84130141517,
+   "pnl_per_trade": 30.965512595394895,
+   "win_pct": 81.25279642058166,
+   "pnl_year": {
+    "2022": 1264.9833152530055,
+    "2023": 40463.610621019965,
+    "2024": 53783.343940504965,
+    "2025": 34432.56034527001
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 712,
+    "STOP_MARKET_DONE": 3758
+   },
+   "u_proxy_mean": 0.06656899063929571,
+   "u_proxy_max": 0.6425064471335052,
+   "cluster": {
+    "n_cum": 3569,
+    "n_leg": 4470,
+    "hold_h_mean": 45.390310077519246,
+    "cap_cum_mean": 1192.26763966935,
+    "legs_per_cum": {
+     "1": 2720,
+     "2": 806,
+     "3": 35,
+     "4": 7,
+     "5": 1
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 426,
+     "STOP_MARKET_DONE": 3143
+    },
+    "funding_sum": -3151.7876785591534,
+    "n_cum_leg2": 849,
+    "leg2_drop_median_pct": -11.618847065017112,
+    "leg2_drop_max_pct": -9.999999999999998,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": "7.5"
+  },
+  "D10J|S7": {
+   "tag": "b4-D10J-s7",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 156216.0,
+   "years": 4.498288843258043,
+   "cagr": 39.4515174343514,
+   "maxdd": -20.835286597059454,
+   "calmar": 1.893495309055135,
+   "year_ret": {
+    "2022": 0.12207481112953555,
+    "2023": 77.95900526812211,
+    "2024": 57.10019778429878,
+    "2025": 28.54321637811863
+   },
+   "n_trades": 4414,
+   "pnl_total": 121216.55429948123,
+   "pnl_per_trade": 27.461838309805444,
+   "win_pct": 80.7884005437245,
+   "pnl_year": {
+    "2022": 53.65356647999617,
+    "2023": 33941.68766822998,
+    "2024": 44116.73417737904,
+    "2025": 34688.33402329
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 759,
+    "STOP_MARKET_DONE": 3655
+   },
+   "u_proxy_mean": 0.06696250160536849,
+   "u_proxy_max": 0.6466144232739193,
+   "cluster": {
+    "n_cum": 3509,
+    "n_leg": 4414,
+    "hold_h_mean": 46.67692599980991,
+    "cap_cum_mean": 1066.405473187292,
+    "legs_per_cum": {
+     "1": 2653,
+     "2": 815,
+     "3": 34,
+     "4": 6,
+     "5": 1
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 448,
+     "STOP_MARKET_DONE": 3061
+    },
+    "funding_sum": -2782.4737764225715,
+    "n_cum_leg2": 856,
+    "leg2_drop_median_pct": -11.618847065017112,
+    "leg2_drop_max_pct": -10.00234796900682,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": "7.5"
+  },
+  "T15G2D10J|A1": {
+   "tag": "b4-T15G2D10J-a1",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 159384.0,
+   "years": 4.498288843258043,
+   "cagr": 40.075307130842155,
+   "maxdd": -22.54951342856567,
+   "calmar": 1.7772138302582994,
+   "year_ret": {
+    "2022": 4.787246191444172,
+    "2023": 86.92212123193619,
+    "2024": 47.24457193497982,
+    "2025": 26.220758034116276
+   },
+   "n_trades": 4499,
+   "pnl_total": 124384.74493747498,
+   "pnl_per_trade": 27.64719825238386,
+   "win_pct": 68.28184040897978,
+   "pnl_year": {
+    "2022": 2095.52392995,
+    "2023": 41875.96868238995,
+    "2024": 38519.326163059966,
+    "2025": 33110.126100559995
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 1954,
+    "STOP_MARKET_DONE": 2545
+   },
+   "u_proxy_mean": 0.11879920761358687,
+   "u_proxy_max": 0.657461066991009,
+   "cluster": {
+    "n_cum": 3282,
+    "n_leg": 4499,
+    "hold_h_mean": 102.28155596181091,
+    "cap_cum_mean": 1170.0087676000674,
+    "legs_per_cum": {
+     "1": 2135,
+     "2": 1092,
+     "3": 42,
+     "4": 11,
+     "5": 2
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 1226,
+     "STOP_MARKET_DONE": 2056
+    },
+    "funding_sum": -4835.674680218382,
+    "n_cum_leg2": 1147,
+    "leg2_drop_median_pct": -11.598915989159897,
+    "leg2_drop_max_pct": -9.999999999999998,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": "7.5"
+  },
+  "T15G2D10J|S7": {
+   "tag": "b4-T15G2D10J-s7",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 147814.0,
+   "years": 4.498288843258043,
+   "cagr": 37.74811728153418,
+   "maxdd": -22.531942078364565,
+   "calmar": 1.6753157428795435,
+   "year_ret": {
+    "2022": 1.6887424899672876,
+    "2023": 83.29037114766065,
+    "2024": 43.45044742311666,
+    "2025": 28.242857514684072
+   },
+   "n_trades": 4518,
+   "pnl_total": 112814.8785096907,
+   "pnl_per_trade": 24.97009263162698,
+   "win_pct": 67.52988047808765,
+   "pnl_year": {
+    "2022": 728.2679268170007,
+    "2023": 38278.110072989984,
+    "2024": 33145.09747173001,
+    "2025": 32553.81861445002
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 2009,
+    "STOP_MARKET_DONE": 2509
+   },
+   "u_proxy_mean": 0.11934957871821579,
+   "u_proxy_max": 0.6562099711164134,
+   "cluster": {
+    "n_cum": 3280,
+    "n_leg": 4518,
+    "hold_h_mean": 103.23525914634041,
+    "cap_cum_mean": 1072.883638861432,
+    "legs_per_cum": {
+     "1": 2109,
+     "2": 1118,
+     "3": 41,
+     "4": 10,
+     "5": 2
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 1254,
+     "STOP_MARKET_DONE": 2026
+    },
+    "funding_sum": -4420.905395720293,
+    "n_cum_leg2": 1171,
+    "leg2_drop_median_pct": -11.649453219927086,
+    "leg2_drop_max_pct": -9.999999999999998,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "OK",
+   "valid": true,
+   "dca_scale": "7.5"
+  },
+  "NEN|A1": {
+   "tag": "b4-nen-a1",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 145391.0,
+   "years": 4.498288843258043,
+   "cagr": 37.24291810110903,
+   "maxdd": -16.846465675741527,
+   "calmar": 2.2107259064278306,
+   "year_ret": {
+    "2022": 6.005340199303877,
+    "2023": 76.86045204093107,
+    "2024": 43.54980226599356,
+    "2025": 28.79111339457343
+   },
+   "n_trades": 3622,
+   "pnl_total": 110391.19260832001,
+   "pnl_per_trade": 30.477965932722256,
+   "win_pct": 84.29044726670348,
+   "pnl_year": {
+    "2022": 2518.42107822,
+    "2023": 34230.88315929998,
+    "2024": 34193.545916929994,
+    "2025": 32501.64506577001
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 590,
+    "STOP_MARKET_DONE": 3032
+   },
+   "u_proxy_mean": 0.060907549120353614,
+   "u_proxy_max": 0.5574186460186251,
+   "cluster": {
+    "n_cum": 3559,
+    "n_leg": 3622,
+    "hold_h_mean": 51.1759951297177,
+    "cap_cum_mean": 970.735109298427,
+    "legs_per_cum": {
+     "1": 3506,
+     "2": 44,
+     "3": 8,
+     "4": 1
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 556,
+     "STOP_MARKET_DONE": 3003
+    },
+    "funding_sum": -2511.130351133936,
+    "n_cum_leg2": 53,
+    "leg2_drop_median_pct": -51.790393013100434,
+    "leg2_drop_max_pct": -50.0,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "PARITY_OK",
+   "valid": true,
+   "dca_scale": null
+  },
+  "NEN|S7": {
+   "tag": "b4-nen-s7",
+   "have": true,
+   "day_first": "20210701",
+   "day_last": "20251230",
+   "n_days": 1644,
+   "eq_first": 35000.0,
+   "eq_last": 138042.0,
+   "years": 4.498288843258043,
+   "cagr": 35.66949210952648,
+   "maxdd": -17.693854950618125,
+   "calmar": 2.015925427730512,
+   "year_ret": {
+    "2022": 5.742189374670059,
+    "2023": 66.88905530215354,
+    "2024": 42.81848714357586,
+    "2025": 31.427265716489106
+   },
+   "n_trades": 3548,
+   "pnl_total": 103042.89707379584,
+   "pnl_per_trade": 29.04253017863468,
+   "win_pct": 83.70913190529876,
+   "pnl_year": {
+    "2022": 2393.648843245996,
+    "2023": 29526.741037300002,
+    "2024": 31439.140646899978,
+    "2025": 33009.13750034999
+   },
+   "pos_years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "exit_status": {
+    "STOP_LOSS_DONE": 596,
+    "STOP_MARKET_DONE": 2952
+   },
+   "u_proxy_mean": 0.060876966500290015,
+   "u_proxy_max": 0.5718875281454225,
+   "cluster": {
+    "n_cum": 3491,
+    "n_leg": 3548,
+    "hold_h_mean": 52.64082879786088,
+    "cap_cum_mean": 907.4116310105953,
+    "legs_per_cum": {
+     "1": 3443,
+     "2": 40,
+     "3": 7,
+     "4": 1
+    },
+    "exit_status_cum": {
+     "STOP_LOSS_DONE": 568,
+     "STOP_MARKET_DONE": 2923
+    },
+    "funding_sum": -2415.5791092192776,
+    "n_cum_leg2": 48,
+    "leg2_drop_median_pct": -51.790393013100434,
+    "leg2_drop_max_pct": -50.0,
+    "n_cum_gia_le_10pct": "khong co trong output (printDone khong in gia day cum)"
+   },
+   "state": "PARITY_OK",
+   "valid": true,
+   "dca_scale": null
+  }
+ },
+ "verdict": {
+  "T15G2": {
+   "verdict": "KHONG DAT",
+   "notes": [
+    "A1 Calmar 1.8884 <= NEN 2.2107",
+    "A1 maxDD -20.04% sau hon NEN -16.85% qua 2.0 diem",
+    "A1 nam loi suat > NEN = [2025] (1/4 < 3)",
+    "S7 Calmar 1.8934 <= NEN 2.0159",
+    "S7 maxDD -19.95% sau hon NEN -17.69% qua 2.0 diem",
+    "S7 nam loi suat > NEN = [2022, 2023] (2/4 < 3)"
+   ]
+  },
+  "D10J": {
+   "verdict": "KHONG DAT",
+   "notes": [
+    "A1 Calmar 2.0903 <= NEN 2.2107",
+    "A1 maxDD -20.44% sau hon NEN -16.85% qua 2.0 diem",
+    "A1 nam loi suat > NEN = [2023, 2024] (2/4 < 3)",
+    "S7 Calmar 1.8935 <= NEN 2.0159",
+    "S7 maxDD -20.84% sau hon NEN -17.69% qua 2.0 diem",
+    "S7 nam loi suat > NEN = [2023, 2024] (2/4 < 3)"
+   ]
+  },
+  "T15G2D10J": {
+   "verdict": "KHONG DOC",
+   "notes": [
+    "chi doc khi T15G2 va D10J deu DAT (PREREG_B4 muc 1); chi liet ke mo ta"
+   ]
+  }
+ },
+ "n_dat": 0
+}
