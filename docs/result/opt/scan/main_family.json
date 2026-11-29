@@ -1,0 +1,38 @@
+{
+ "note": "candidate small MAIN family (MASTER round-3 brief; final list via ERRATA3). Test-only. | q main B1 = 0.05 (MASTER CHOT 29/11 r6). perm: P3 (MASTER rule r8: highest BAC-1 power at q 0.05, IC~0.18 rho 0.7: P3 0.460 vs P2L3 0.403, P2L5 0.373; gap > 3 pts). | C2r rule (r8): n=8 scenarios, max C2r p05 = 0.057 -> B1 main = 5 IC + C2r (6 tests).",
+ "B1": {
+  "features": [
+   "BTC_f01_dvol",
+   "BTC_f17_dvol_chg24",
+   "BTC_f08_vrp30",
+   "BTC_f21_term72",
+   "BTC_f06_skew_m"
+  ],
+  "stats": [
+   "ic"
+  ],
+  "plus_combo_c2": true,
+  "perm": "P3",
+  "c2": "C2r"
+ },
+ "A1": {
+  "features": [
+   "BTC_f01_dvol",
+   "BTC_f17_dvol_chg24",
+   "BTC_f08_vrp30",
+   "BTC_f21_term72",
+   "BTC_f06_skew_m"
+  ],
+  "stats": [
+   "ic"
+  ],
+  "horizons": [
+   4,
+   24,
+   72,
+   168
+  ]
+ },
+ "q_bac1": 0.1,
+ "q_bac1_B1_main": 0.05
+}

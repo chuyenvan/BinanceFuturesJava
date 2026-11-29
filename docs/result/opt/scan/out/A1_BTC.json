@@ -1,0 +1,36 @@
+{
+ "args": {
+  "sym": "BTC",
+  "real": "I_HAVE_A1_PASS",
+  "fake": null,
+  "seed": 0,
+  "nperm": 2000,
+  "nboot": 1000,
+  "ext": false,
+  "out": null
+ },
+ "time_utc": "2026-11-29 05:08:12",
+ "code_sha256": {
+  "b1day.py": "bf35d798e2a95f23232fe3dfe60f69656c2e9a05326a75d11bd5f5ca9be4a645",
+  "dayperm.py": "080c5dd5c06c1360d69ea06a9758fa25e2782f5e7e4301d10cc1f946e75b9697",
+  "fake_outcomes.py": "a941b4e27a616322c53ab5e838a5e9ff70687d9f5505f3d0e041c193899d7c47",
+  "fastfam.py": "898f3728e4d90c99f13a0253f0489f13f60b761b1906219409176447ed0b6e1f",
+  "report_scan.py": "1efcb2fb3fc13d5ba912cf5dfbe5e9f6218beb9f6c5afe13a7c886d39584d14a",
+  "scan_a1.py": "eca7c80259bd1debd1f97f248bb34d268eec9d96301ca81f395b2ef38c9f67f6",
+  "scan_b1.py": "1de91bde376ff7718f716f87d720d028d52dd44369e18e98bf7eb8e82e3555f2",
+  "scanlib.py": "a5ddd19686752d448c2daffa77fd65f248140edcd4087ccab7d905328a84d4c6"
+ },
+ "feat_hourly_sha256": "dc3d22d561b3fda8604dbcc26f22f482f0e9b7d4616f55bca803ec5d44c58bd4",
+ "clusters_unique_sha256": "9d7fde6bc88b69ff84999f1760430e05ebd54c5dbbd11ecb1a43b0da51abb474",
+ "main_family_json_sha256": "edd1ac90161cb0645d91361b1e4816a49367f5c0ec47c8e2f7a99f30046e1ae3",
+ "p_fwer_family": 0.07396301849075462,
+ "n_tests": 648,
+ "offsets_seed": 20261128,
+ "n_perm": 2000,
+ "fwer_minp_main": 0.01699150424787606,
+ "n_main": 20,
+ "sym": "BTC",
+ "mode": "real",
+ "ext": false,
+ "sec": 631.4183874130249
+}
