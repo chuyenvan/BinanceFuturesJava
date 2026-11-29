@@ -8,12 +8,12 @@
 #     DRY=1 bash ops/c3live/hotfix_net1/golive_swap_jar_net1.sh          # chi kiem, khong ghi 242
 #     bash ops/c3live/hotfix_net1/golive_swap_jar_net1.sh                # go YES => doi jar
 #     MODE=rollback bash ops/c3live/hotfix_net1/golive_swap_jar_net1.sh  # quay ve hotfix-ks 01cfbb43 (khong doi kiem phang)
-#   NET1_MD5 PHAI dien sau khi chay build_net1_jar.sh (con placeholder => TU CHOI).
+#   NET1_MD5 = md5 jar build_net1_jar.sh (ghim duoi; gia tri khong phai 32 hex => TU CHOI).
 #   Luu y: DIRTXT / ten file tam tren 242 cua script goc van ghi "hotfix-ks" (chi la chu, khong anh huong logic).
 # =============================================================================
 set -uo pipefail
 H=$(cd "$(dirname "$0")" && pwd); OPS=$(cd "$H/.." && pwd)
-NET1_MD5=${NET1_MD5:-DIEN_MD5_SAU_BUILD}
+NET1_MD5=${NET1_MD5:-55fe7e20516da9655e13a71104e68964}   # jar NET1 (build_net1_jar.sh 29/11, CLS e63439e9)
 HFKS_MD5=01cfbb4324fb4a10b615dc3c976ddc73
 HFKS_JAR=/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3fin2_hotfixks
 NET1_JAR=${NET1_JAR:-/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3fin2_hotfixks_net1}

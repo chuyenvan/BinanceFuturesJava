@@ -9,7 +9,7 @@
 SSH_242=${SSH_242:-"ssh -p 2222 -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=10 -o ServerAliveCountMax=6 -i /home/ubuntu/.ssh/id_rsa_chuyennd root@103.157.218.242"}
 A=${APP_DIR:-/home/chuyennd/java/v_t_m}
 PROC_PAT=${PROC_PAT:-BinanceOrderTradingManager}
-NJ_MD5=${NJ_MD5:-01cfbb4324fb4a10b615dc3c976ddc73}   # [OPS6 T4] jar v1.2 DANG chay = r4u3fin2 + hotfix-ks (KillSwitchEngine 4fdda6f8, golive_swap_jar.sh 20/11); truoc: r4u3fin2 64180356 (WAVE1 B-01), r4u3 b1f12c3e, r4t 694b29b2
+NJ_MD5=${NJ_MD5:-55fe7e20516da9655e13a71104e68964}   # [HOTFIX-NET1] jar v1.2 = r4u3fin2 + hotfix-ks + C3LiveClient GET retry (v1.2/hotfix-net1, golive_swap_jar_net1.sh); truoc: hotfix-ks 01cfbb43 (rollback: golive_swap_jar_net1.sh MODE=rollback), r4u3fin2 64180356 (WAVE1 B-01), r4u3 b1f12c3e, r4t 694b29b2
 #   [OPS6 T4] jar CU r4u3fin2 64180356 con o: golive_swap_jar.sh SJ_OLD_MD5 (MODE=rollback ve jar cu - sau rollback jar != NJ_MD5 => micro_on/pilot_on/
 #   make_gate_pilot TU CHOI, dung thiet ke), rollback_vtm_r4u3.sh FROM_MD5 + swap_v12_dry_jar.sh (CHI khi v_t_m DRY - khong dung cho live).
 RB_JAR_MD5=${RB_JAR_MD5:-b1f12c3eeaeed72cb17afbe5b4da06cf}   # [WAVE1 B-01] dich rollback v_t_m DRY = r4u3 (rollback_vtm_r4u3.sh). [OPS6] KHONG script live nao dung bien nay
@@ -20,7 +20,7 @@ GATE_MAX_AGE_S=${GATE_MAX_AGE_S:-172800}  # [WAVE1 B-08] gate G-MICRO het han 48
 # [OPS6 luot3 m-7] ghi de NJ_MD5 / GATE_MAX_AGE_S / PREREG_REPO / OWNER_DECISION_FILE / GL_MICRO_START CHI hieu luc khi GL_TEST=1 (moi truong
 #   gia). Thieu GL_TEST=1 => gia tri GHIM duoi day (ghi de bi BO QUA + canh bao stderr). Gate PILOT tao voi GL_TEST=1 mang dong test=1 =>
 #   gl_gate_pilot (golive_pilot_on.sh) TU CHOI tru khi cung GL_TEST=1.
-GL_NJ_PIN=01cfbb4324fb4a10b615dc3c976ddc73
+GL_NJ_PIN=55fe7e20516da9655e13a71104e68964   # [HOTFIX-NET1] = NJ_MD5 (truoc: 01cfbb43 hotfix-ks)
 if [ "${GL_TEST:-0}" = 1 ]; then
   PREREG_REPO=${PREREG_REPO:-/home/ubuntu/claude_master/vz_e1_wt}; OWNER_DECISION_FILE=${OWNER_DECISION_FILE:-docs/prereg/OWNER_DECISION_PILOT_1121_ADD1.md}
   GL_MICRO_START=${GL_MICRO_START:-"2026-11-19 09:31:00 +07"}

@@ -10,7 +10,7 @@ set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd)
 OLD=${OLD:-/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3fin2_hotfixks}
 OLD_MD5=01cfbb4324fb4a10b615dc3c976ddc73
-CLS_MD5=${CLS_MD5:-89a07f39ab31c0160dfcf6064c9ee641}   # C3LiveClient.class tu commit 7f5458d0 (kiem lai neu bien dich lai)
+CLS_MD5=${CLS_MD5:-e63439e9b3e1545979f9719741065bb6}   # C3LiveClient.class tu commit fb5f13e2 (kiem lai neu bien dich lai)
 NEW=${NEW:-/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3fin2_hotfixks_net1}
 E='com/binance/chuyennd/c3live/client/C3LiveClient.class'
 [ $# = 1 ] || { echo "dung: bash $0 <C3LiveClient.class>"; exit 1; }
