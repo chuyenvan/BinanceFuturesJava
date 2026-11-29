@@ -546,6 +546,7 @@ public class C3LiveClientTest {
             assertEquals(ErrorKind.OTHER, e.getKind());
             assertTrue(e.isDefinitelyNotExecuted());
             assertTrue(e.getMessage(), e.getMessage().contains("GET /fapi/v3/positionRisk: IO "));
+            assertTrue("kem nguyen nhan lan 1: " + e.getMessage(), e.getMessage().contains(" (lan 1: IOException: "));
             assertFalse(e.getMessage(), e.getMessage().contains("?"));
         }
         assertEquals("dung 2 lan gui", 2, count("/fapi/v3/positionRisk"));
@@ -590,6 +591,25 @@ public class C3LiveClientTest {
     }
 
     @Test
+    public void net1IoThenTimeoutKeepsTimeoutKindWithCause1() {
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        handler = r -> r.path.equals("/fapi/v3/positionRisk") && n.getAndIncrement() == 0
+                ? new Resp(200, "").broken() : new Resp(200, POS_JSON).delay(1_500L);
+        C3LiveClientConfig cfg = C3LiveClientConfig.builder().baseUrl("http://127.0.0.1:" + srv.getAddress().getPort())
+                .requestTimeoutMs(300L).connectTimeoutMs(1_000L).rateMaxWaitMs(0L).build();
+        C3LiveClient c = new C3LiveClient(cfg, C3LiveKeys.ofForTest(KEY, SECRET), RateGuard.defaults(),
+                new OrderAuditLog(OrderAuditLog.LIVE_TAG, auditLines::add), true);
+        try { c.positions(); fail(); }
+        catch (GatewayException e) {
+            assertEquals(ErrorKind.TIMEOUT_UNKNOWN_STATE, e.getKind());
+            assertTrue(e.isDefinitelyNotExecuted());
+            assertTrue(e.getMessage(), e.getMessage().contains("timeout sau 300 ms (lan 1: IOException: "));
+        }
+        assertEquals("toi da 2 lan gui", 2, count("/fapi/v3/positionRisk"));
+        assertTrue(logLines("[C3-HTTP] GET retry OK").isEmpty());
+    }
+
+    @Test
     public void net1FlagOffSameAsOld() {
         java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
         handler = r -> r.path.equals("/fapi/v3/positionRisk") && n.getAndIncrement() == 0
@@ -602,6 +622,8 @@ public class C3LiveClientTest {
         assertEquals("flag tat: 1 lan gui", 1, count("/fapi/v3/positionRisk"));
         assertTrue(logLines("[C3-HTTP] GET retry OK").isEmpty());
         assertEquals(1, logLines("[C3-HTTP] GET thu lai 1 lan khi IOException (khong phai timeout): TAT").size());
+        try { client(false).positions(); }
+        catch (GatewayException e) { fail("lan goi thu 2 phai OK: " + e.getMessage()); }
     }
 
     @Test
@@ -620,6 +642,8 @@ public class C3LiveClientTest {
         assertFalse(d, d.contains("abc"));
         assertFalse(d, d.contains("def"));
         assertEquals("IOException: -", c.ioDetail(new java.io.IOException((String) null)));
+        assertEquals("abc", C3LiveClient.cut("abcdef", 3));
+        assertEquals("ab", C3LiveClient.cut("ab", 3));
         StringBuilder big = new StringBuilder();
         for (int i = 0; i < 500; i++) big.append('x');
         assertEquals("IOException: ".length() + 200, c.ioDetail(new java.io.IOException(big.toString())).length());

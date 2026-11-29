@@ -523,7 +523,9 @@ public final class C3LiveClient implements ExchangeGateway {
         HttpResponse<String> resp = null;
         IOException firstIo = null;
         long t0 = 0L;
-        for (int attempt = 0; resp == null; attempt++) {
+        for (int attempt = 0; resp == null && attempt < 2; attempt++) {
+            // [HOTFIX-NET1 v2] mo ta loi lan 1 (rong neu chua co) gan vao thong diep loi lan 2 (chan doan, khong doi phan loai)
+            String why1 = firstIo == null ? "" : " (lan 1: " + cut(ioDetail(firstIo), 120) + ")";
             // [3i] GET = doc (chinh sach canary: ngu burst / cho sang phut moi); GET long trong lenh ghi (dong bo gio) = khong cho
             rate.acquire(weight, orders, cfg.rateMaxWaitMs(), !mutating && IN_WRITE.get()[0] == 0);
             if (sec == Sec.SIGNED) {
@@ -558,24 +560,29 @@ public final class C3LiveClient implements ExchangeGateway {
             try {
                 resp = http.send(rb.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             } catch (HttpConnectTimeoutException e) {
-                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": connect timeout", true, 0L, null);
+                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": connect timeout" + why1, true, 0L, null);
             } catch (ConnectException e) {
-                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": khong ket noi duoc", true, 0L, null);
+                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": khong ket noi duoc" + why1, true, 0L, null);
             } catch (HttpTimeoutException e) {
                 throw new GatewayException(ErrorKind.TIMEOUT_UNKNOWN_STATE, 0, 0, method + " " + path + ": timeout sau "
-                        + cfg.requestTimeoutMs() + " ms", !mutating, 0L, null);
+                        + cfg.requestTimeoutMs() + " ms" + why1, !mutating, 0L, null);
             } catch (IOException e) {
                 if (!mutating && getRetry && attempt == 0) {
                     firstIo = e;
                     continue;
                 }
                 throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
-                        method + " " + path + ": IO " + ioDetail(e), !mutating, 0L, null);
+                        method + " " + path + ": IO " + ioDetail(e) + why1, !mutating, 0L, null);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
-                        method + " " + path + ": interrupted", !mutating, 0L, null);
+                        method + " " + path + ": interrupted" + why1, !mutating, 0L, null);
             }
+        }
+        if (resp == null) {
+            // [HOTFIX-NET1 v2] chan cung: send() khong bao gio tra null voi JDK HttpClient; neu xay ra => loi, KHONG gui them
+            throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
+                    method + " " + path + ": khong co phan hoi", !mutating, 0L, null);
         }
         if (firstIo != null) LOG.warn("[C3-HTTP] GET retry OK path={} cause={}", path, ioDetail(firstIo));
         long latMs = (System.nanoTime() - t0) / 1_000_000L;
@@ -647,6 +654,17 @@ public final class C3LiveClient implements ExchangeGateway {
         if (apiKey != null && !apiKey.isEmpty()) m = m.replace(apiKey, "<KEY>");
         m = m.replaceAll("\\?\\S*", "?<Q>").replaceAll("(?i)(signature|timestamp)=\\S*", "$1=<X>");
         return e.getClass().getSimpleName() + ": " + shortMsg(m);
+    }
+
+    /**
+     * [HOTFIX-NET1 v2] Cat chuoi toi da n ky tu.
+     *
+     * @param s chuoi (khong null)
+     * @param n so ky tu toi da
+     * @return s neu ngan hon n, nguoc lai n ky tu dau
+     */
+    static String cut(String s, int n) {
+        return s.length() > n ? s.substring(0, n) : s;
     }
 
     @SuppressWarnings("deprecation")
