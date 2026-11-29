@@ -1,0 +1,5 @@
+{"_note": "Ap LUAT MASTER CHOT 29/11 #1 (DEV ap co hoc, logs/SUMM_AN.md): U flipwk_t q 0,10 (duy nhat dat, te nhat 9,7 % n10); WFO q 0,05: hac5 (10,0 %) va flipwk_t (8,7 %) dat, cong suat chenh 2,3 diem <= 3 => flipwk_t (te nhat thap hon); R: P3 q 0,10 khong dat (13,3 % n3) => q 0,05 (6,0 %).",
+ "U": {"cand": "flipwk_t", "q0": 0.10},
+ "WFO": {"cand": "flipwk_t", "q0": 0.05},
+ "R": {"cand": "P3", "q0": 0.05},
+ "B": 2000}

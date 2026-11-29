@@ -1,0 +1,206 @@
+--- code/run_an_r2.py	2026-11-29 13:13:35.749210242 +0700
++++ code/run_an.py	2026-11-29 13:14:00.765349959 +0700
+@@ -21,7 +21,13 @@
+ 
+ log = logging.getLogger('an.run')
+ AN = os.path.dirname(HERE)
+-EXPECT = {'cf_rows': 'ed84a9fc', 'feat_hourly': 'dc3d22d5'}
++EXPECT = {'cf_rows': 'ed84a9fc3777c010aff518d2f9a3089c456db89869b367361dade0807ec76a80',
++          'cf_flags': '7885f145ef319a9b13276f8d36a06434c6b50b4cde4f92afacda3699de7af162',
++          'clusters_unique': '9d7fde6bc88b69ff84999f1760430e05ebd54c5dbbd11ecb1a43b0da51abb474',
++          'feat_hourly': 'dc3d22d561b3fda8604dbcc26f22f482f0e9b7d4616f55bca803ec5d44c58bd4'}
++LABEL_MAIN = ('MUC CUM, IN-SAMPLE - khong phai loi nhuan he (chua lam tron stepSize, khong gioi han von / K); '
++              'so sanh voi G0 trong cf_rows (funding Vision), khong voi ledger')
++OUT_AN = os.path.join(AN, 'out_an')
+ SCAN = '/home/ubuntu/claude_master/w3/opt/scan/code'
+ FEAT_PQ = '/home/ubuntu/claude_master/w3/opt/feat/out/feat_hourly.parquet'
+ 
+@@ -50,11 +56,46 @@
+         raise PermissionError('TU CHOI: khoa --real sai')
+     cf = pd.read_parquet(os.path.join(A.B_DIR, 'out', 'cf_rows.parquet'), columns=['seed', 'ukey', 'cfg', 'ok', 'ret', 'pnl', 't_first'])
+     assert len(cf) == 459382 and cf['ok'].all()
++    return delta_from_cf(Fall.ukey, cf), cf
++
++
++def delta_from_cf(ukeys, cf):
++    """ret cum = TB qua seed co cum; Delta_c = ret_c - ret_G0 (cung cum). (N, 20) theo thu tu ukeys."""
+     ret = cf.groupby(['ukey', 'cfg'])['ret'].mean().unstack('cfg')         # TB qua seed co cum
+-    ret = ret.reindex(Fall.ukey)
++    ret = ret.reindex(ukeys)
+     assert ret.notna().all().all()
+-    D = ret[A.CFG].to_numpy() - ret[['G0']].to_numpy()
+-    return D, cf
++    return ret[A.CFG].to_numpy() - ret[['G0']].to_numpy()
++
++
++def out_guard(path=None):
++    """TU CHOI neu thu muc ket qua that da ton tai (khong ghi de)."""
++    path = path or OUT_AN
++    if os.path.exists(path):
++        raise FileExistsError('TU CHOI: %s da ton tai - khong ghi de' % path)
++
++
++def annotate(rep, Fin, Xin, fam):
++    """[r3] nhan + do lech chuan NGAY cua D tung bo (J8) + do nhay J6 canh moi phep. KHONG doi so thong ke."""
++    x = A.day_mean(Fin, Xin)
++    sd = {A.CFG[k]: float(x[:, k].std(ddof=1)) for k in range(len(A.CFG))}
++    rep['label'] = LABEL_MAIN
++    rep['sd_day'] = {'label': 'do lech chuan NGAY cua D_d(c) (tap chinh)', 'sd': sd,
++                     'mde80': {c: 0.27 * v for c, v in sd.items()},
++                     'mde80_note': 'hieu ung nho nhat dat 80 % ~ 0,27 x sd ngay (ket qua gia, J8; U flipwk_t q 0,10)'}
++    rep['labels'] = {'CW': 'trong so theo cum - KHONG DUNG CO, mo ta', 'descriptive_pnl': 'KHONG DUNG CO, mo ta',
++                     'CLOSE': 'DCA khop CLOSE = CAN TREN lac quan, ngoai ho',
++                     'WFO': 'nam kiem 2023 chi co 57 ngay train (2021H2 + 2022); suy dien CO DIEU KIEN (ERRATA4A)'}
++    side = {}
++    for famn in ('U', 'WFO', 'R'):
++        for nm, d in rep['main'][famn].items():
++            key = 'ic' if famn == 'R' else 'T'
++            side['%s|%s' % (famn, nm)] = {
++                'main': {key: d[key], 'p': d['p'], 'q': d['q'], 'cons': d['cons']},
++                'gan_q05': {key: rep['sens_q05'][famn][nm][key], 'p': rep['sens_q05'][famn][nm]['p']},
++                'gan_q95': {key: rep['sens_q95'][famn][nm][key], 'p': rep['sens_q95'][famn][nm]['p']},
++                'tier': rep['final']['%s|%s' % (famn, nm)]['tier']}
++    rep['bang_do_nhay_J6'] = side
++    return rep
+ 
+ 
+ def delta_fake(Fall, scen, seed):
+@@ -201,21 +242,26 @@
+     RF_in = A.RFrame(Fin, B=B)
+     RF_all = A.RFrame(Fall, B=B)
+     t0 = time.time()
++    order_in = pd.Index(Fall.ukey).get_indexer(Fin.ukey)
+     if a.real is not None:
++        out_guard()
+         man = manifest(a)
+-        assert man['cf_rows'].startswith(EXPECT['cf_rows']) and man['feat_hourly'].startswith(EXPECT['feat_hourly'])
++        for kk, vv in EXPECT.items():
++            assert man[kk] == vv, ('sha sai', kk, man[kk])
+         Xall, cf = delta_real(Fall, a.real)
+         rep = analyze(Fin, Fall, Xall, excl, fam, B, RF_in, RF_all)
+         rep['descriptive_pnl'] = descriptive_pnl(cf)
+-        od = os.path.join(AN, 'out_an')
+-        os.makedirs(od, exist_ok=True)
++        annotate(rep, Fin, Xall[order_in], fam)
++        od = OUT_AN
++        os.makedirs(od, exist_ok=False)
+         rep['manifest'] = man
+         with open(os.path.join(od, 'REPORT_AN.json'), 'w') as fh:
+             json.dump(rep, fh, indent=1, default=str)
+     else:
+         Xall = delta_fake(Fall, a.fake, a.seed)
+         rep = analyze(Fin, Fall, Xall, excl, fam, B, RF_in, RF_all)
+-        rep['label'] = 'KET QUA GIA (%s, seed %d)' % (a.fake, a.seed)
++        annotate(rep, Fin, Xall[order_in], fam)
++        rep['label'] = 'KET QUA GIA (%s, seed %d) | ' % (a.fake, a.seed) + LABEL_MAIN
+         with open(os.path.join(AN, 'logs', 'fake_report_%s_%d.json' % (a.fake, a.seed)), 'w') as fh:
+             json.dump(rep, fh, indent=1, default=str)
+     log.info('XONG %.0fs; BAC-1: %s', time.time() - t0, [k for k, v in rep['final'].items() if v['tier'] == 'BAC-1'])
+--- test/test_an2_r2.py	2026-11-29 13:13:35.751210253 +0700
++++ test/test_an2.py	2026-11-29 13:14:24.640483311 +0700
+@@ -118,23 +118,98 @@
+         np.testing.assert_allclose(m, X.mean(0), atol=1e-12)
+ 
+     def test_fake_path_and_lock(self):
++        import tempfile
+         cmd = [sys.executable, os.path.join(HERE, '..', 'code', 'run_an.py')]
+-        r = subprocess.run(cmd + ['--real', 'WRONG'], capture_output=True, text=True)
++        env = dict(os.environ, OMP_NUM_THREADS='1')
++        r = subprocess.run(cmd + ['--real', 'WRONG'], capture_output=True, text=True, env=env)
+         self.assertEqual(r.returncode, 2)
+         self.assertFalse(os.path.exists(os.path.join(HERE, '..', 'out_an')))
+-        r = subprocess.run(cmd + ['--fake', 'n2_sameday', '--seed', '7'], capture_output=True, text=True)
+-        self.assertEqual(r.returncode, 2)                                  # an_family chua chot => tu choi
+-        ov = json.dumps({'U': ['hac5', 0.10], 'WFO': ['flipwk_t', 0.05], 'R': ['P3', 0.10]})
+-        r = subprocess.run(cmd + ['--fake', 'n2_sameday', '--seed', '7', '--B', '40', '--family-override', ov],
+-                           capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1'))
++        # an_family THIEU cand / q0 (file tam) => tu choi
++        with open(os.path.join(HERE, 'an_family.json')) as fh:
++            fam = json.load(fh)
++        for bad in ({'U': {'cand': None, 'q0': 0.1}}, {'WFO': {'cand': 'flipwk_t', 'q0': None}}):
++            f2 = dict(fam, **bad)
++            with tempfile.NamedTemporaryFile('w', suffix='.json', dir=os.path.join(HERE, '..', 'logs'), delete=False) as tf:
++                json.dump(f2, tf)
++            try:
++                r = subprocess.run(cmd + ['--fake', 'n2_sameday', '--seed', '7', '--family', tf.name], capture_output=True,
++                                   text=True, env=env)
++                self.assertEqual(r.returncode, 2)
++                self.assertIn('chua chot', r.stderr)
++            finally:
++                os.remove(tf.name)
++        # an_family da chot (trang thai hien tai) => duong gia chay het
++        r = subprocess.run(cmd + ['--fake', 'n2_sameday', '--seed', '7', '--B', '40'], capture_output=True, text=True, env=env)
+         self.assertEqual(r.returncode, 0, r.stderr[-800:])
+-        rep = json.load(open(os.path.join(HERE, '..', 'logs', 'fake_report_n2_sameday_7.json')))
++        with open(os.path.join(HERE, '..', 'logs', 'fake_report_n2_sameday_7.json')) as fh:
++            rep = json.load(fh)
+         self.assertEqual(len(rep['main']['U']), 17)
+         self.assertEqual(len(rep['main']['R']), 15)
+         self.assertEqual(set(rep['main']['WFO']), {'WFO_trail', 'WFO_dca'})
+         self.assertEqual(len(rep['final']), 17 + 2 + 15)
++        self.assertEqual(len(rep['bang_do_nhay_J6']), 34)
++        self.assertIn('IN-SAMPLE', rep['label'])
++        self.assertEqual(len(rep['sd_day']['sd']), 20)
+         self.assertFalse(os.path.exists(os.path.join(HERE, '..', 'out_an')))
+ 
++    def test_out_guard(self):
++        import tempfile
++        import run_an as RA
++        d = tempfile.mkdtemp(prefix='tmp_og_', dir=os.path.join(HERE, '..', 'logs'))
++        try:
++            with self.assertRaises(FileExistsError):
++                RA.out_guard(d)
++        finally:
++            os.rmdir(d)
++        RA.out_guard(d)                                                    # khong ton tai => qua
++
++    # ---------------- dot bien A1 (P3)
++    def test_delta_minus_g0_and_mutant_caught(self):
++        import run_an as RA
++        uk = np.array(['A|1', 'B|2', 'C|3'])
++        rows = []
++        for i, u in enumerate(uk):
++            for sd in ('s1', 's2'):
++                rows.append({'seed': sd, 'ukey': u, 'cfg': 'G0', 'ret': 5.0 + i + (0.2 if sd == 's2' else 0.0)})
++                for k, c in enumerate(A.CFG):
++                    rows.append({'seed': sd, 'ukey': u, 'cfg': c, 'ret': 5.0 + i + 0.01 * (k + 1) + (0.2 if sd == 's2' else 0.0)})
++        cf = pd.DataFrame(rows)
++        ref = np.tile(0.01 * (np.arange(len(A.CFG)) + 1), (3, 1))
++
++        def check(fn):
++            return np.allclose(fn(uk, cf), ref, atol=1e-12)
++
++        def mutant(ukeys, cf):                                             # DOT BIEN: khong tru G0
++            r = cf.groupby(['ukey', 'cfg'])['ret'].mean().unstack('cfg').reindex(ukeys)
++            return r[A.CFG].to_numpy()
++        self.assertTrue(check(RA.delta_from_cf))
++        self.assertFalse(check(mutant))
++
++    def test_flip_by_week_and_mutant_caught(self):
++        inf = A.Infer(F, B=50, seed=1)
++
++        def check(S):
++            same = all(np.all(S[:, F.wi == w] == S[:, F.wi == w][:, :1]) for w in range(F.W))
++            vary = np.mean([len(np.unique(S[b, :])) > 1 for b in range(S.shape[0])]) > 0.9
++            return same and vary
++        self.assertTrue(check(inf.S))
++        mut = np.random.default_rng(1).choice([-1.0, 1.0], size=(50, F.D))  # DOT BIEN: dau theo NGAY
++        self.assertFalse(check(mut))
++
++    def test_consistency_need3_and_mutant_caught(self):
++        x = np.zeros((F.D, 1))
++        for y, v in zip(A.YEARS, (1.0, 1.0, -0.1, -0.1)):              # 2/4 nam cung dau voi toan mau (+)
++            x[F.year == y, 0] = v
++        x[F.year == 2021, 0] = 1.0
++
++        def check(fn):
++            return (not fn(F, x)[0]) and fn(F, np.abs(x) + 0.01)[0]
++        self.assertTrue(check(A.consistent_years))
++        self.assertFalse(check(lambda F_, z: A.consistent_years(F_, z, need=1)))   # DOT BIEN need = 1
++        import inspect
++        import run_an as RA
++        self.assertNotIn('need=', inspect.getsource(RA.stats_core))      # stats_core dung mac dinh need = 3
++
+ 
+ if __name__ == '__main__':
+     unittest.main()

@@ -1,0 +1,12 @@
+{
+ "kind": "real",
+ "n_cluster_seed": 20881,
+ "n_rows": 459382,
+ "n_unique": 6896,
+ "n_excl_trail": 75,
+ "n_excl_dca": 12,
+ "n_rows_not_ok": 0,
+ "wall_s": 3743.7120440006256,
+ "workers": 3,
+ "bytes_cf_rows": 5448154
+}
