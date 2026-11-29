@@ -77,6 +77,10 @@ public final class C3LiveClient implements ExchangeGateway {
     private final HttpClient http;
     private final RateGuard rate;
     private final OrderAuditLog audit;
+    /** [HOTFIX-NET1] ten env bat/tat thu lai GET 1 lan khi IOException (mac dinh BAT; "0"/"false"/"off" = TAT). */
+    static final String ENV_GET_RETRY = "LIVE_C3_HTTP_GET_RETRY";
+    /** [HOTFIX-NET1] true = GET gap IOException (khong phai timeout / connect) thi gui lai DUNG 1 lan (ky lai). */
+    private final boolean getRetry;
     private volatile long timeOffsetMs;
     private volatile long lastSyncLocalMs;
     private final AtomicLong timeSyncCount = new AtomicLong();
@@ -92,6 +96,19 @@ public final class C3LiveClient implements ExchangeGateway {
     }
 
     C3LiveClient(C3LiveClientConfig cfg, C3LiveKeys keys, RateGuard rate, OrderAuditLog audit) {
+        this(cfg, keys, rate, audit, getRetryEnabled(System.getenv(ENV_GET_RETRY)));
+    }
+
+    /**
+     * [HOTFIX-NET1] Nhu constructor 4 tham so, chi dinh ro co thu lai GET khong (test dung truc tiep).
+     *
+     * @param cfg      cau hinh client
+     * @param keys     key da nap (khong in)
+     * @param rate     RateGuard (null = mac dinh)
+     * @param audit    audit lenh (null = live)
+     * @param getRetry true = GET gap IOException (khong phai timeout / connect) thi gui lai DUNG 1 lan, ky lai
+     */
+    C3LiveClient(C3LiveClientConfig cfg, C3LiveKeys keys, RateGuard rate, OrderAuditLog audit, boolean getRetry) {
         this.cfg = Objects.requireNonNull(cfg, "cfg");
         Objects.requireNonNull(keys, "keys");
         this.apiKey = keys.apiKey();
@@ -101,6 +118,9 @@ public final class C3LiveClient implements ExchangeGateway {
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(cfg.connectTimeoutMs()))
                 .followRedirects(HttpClient.Redirect.NEVER).build();
         LOG.info("[C3-LIVE] client san sang base={} recvWindow={} (key nap tu file, khong in)", cfg.baseUrl(), cfg.recvWindowMs());
+        this.getRetry = getRetry;
+        LOG.info("[C3-HTTP] GET thu lai 1 lan khi IOException (khong phai timeout): {} ({})", getRetry ? "BAT" : "TAT",
+                ENV_GET_RETRY);
     }
 
     public RateGuard rateGuard() { return rate; }
@@ -498,55 +518,66 @@ public final class C3LiveClient implements ExchangeGateway {
 
     private JsonElement call(String method, String path, Map<String, String> params, Sec sec, int weight, int orders) {
         boolean mutating = !"GET".equals(method);
-        // [3i] GET = doc (chinh sach canary: ngu burst / cho sang phut moi); GET long trong lenh ghi (dong bo gio) = khong cho
-        rate.acquire(weight, orders, cfg.rateMaxWaitMs(), !mutating && IN_WRITE.get()[0] == 0);
-        if (sec == Sec.SIGNED) {
-            if (mutating) {
-                IN_WRITE.get()[0]++;
-                try {
+        // [HOTFIX-NET1] GET gap IOException (khong phai timeout / connect) => gui lai DUNG 1 lan: lay lai rate, ky lai
+        //   voi timestamp moi. POST / DELETE / PUT KHONG BAO GIO thu lai (giu TIMEOUT_UNKNOWN_STATE nhu cu).
+        HttpResponse<String> resp = null;
+        IOException firstIo = null;
+        long t0 = 0L;
+        for (int attempt = 0; resp == null; attempt++) {
+            // [3i] GET = doc (chinh sach canary: ngu burst / cho sang phut moi); GET long trong lenh ghi (dong bo gio) = khong cho
+            rate.acquire(weight, orders, cfg.rateMaxWaitMs(), !mutating && IN_WRITE.get()[0] == 0);
+            if (sec == Sec.SIGNED) {
+                if (mutating) {
+                    IN_WRITE.get()[0]++;
+                    try {
+                        maybeSyncTime();
+                    } finally {
+                        IN_WRITE.get()[0]--;
+                    }
+                } else {
                     maybeSyncTime();
-                } finally {
-                    IN_WRITE.get()[0]--;
                 }
-            } else {
-                maybeSyncTime();
+            }
+            StringBuilder q = new StringBuilder();
+            for (Map.Entry<String, String> e : params.entrySet()) {
+                if (q.length() > 0) q.append('&');
+                q.append(enc(e.getKey())).append('=').append(enc(e.getValue()));
+            }
+            if (sec == Sec.SIGNED) {
+                if (q.length() > 0) q.append('&');
+                q.append("recvWindow=").append(cfg.recvWindowMs());
+                q.append("&timestamp=").append(System.currentTimeMillis() + timeOffsetMs);
+                String sig = signer.sign(q.toString());
+                q.append("&signature=").append(sig);
+            }
+            URI uri = URI.create(cfg.baseUrl() + path + (q.length() > 0 ? "?" + q : ""));
+            HttpRequest.Builder rb = HttpRequest.newBuilder(uri).timeout(Duration.ofMillis(cfg.requestTimeoutMs()))
+                    .method(method, HttpRequest.BodyPublishers.noBody());
+            if (sec != Sec.NONE) rb.header(H_APIKEY, apiKey);
+            t0 = System.nanoTime();
+            try {
+                resp = http.send(rb.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            } catch (HttpConnectTimeoutException e) {
+                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": connect timeout", true, 0L, null);
+            } catch (ConnectException e) {
+                throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": khong ket noi duoc", true, 0L, null);
+            } catch (HttpTimeoutException e) {
+                throw new GatewayException(ErrorKind.TIMEOUT_UNKNOWN_STATE, 0, 0, method + " " + path + ": timeout sau "
+                        + cfg.requestTimeoutMs() + " ms", !mutating, 0L, null);
+            } catch (IOException e) {
+                if (!mutating && getRetry && attempt == 0) {
+                    firstIo = e;
+                    continue;
+                }
+                throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
+                        method + " " + path + ": IO " + ioDetail(e), !mutating, 0L, null);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
+                        method + " " + path + ": interrupted", !mutating, 0L, null);
             }
         }
-        StringBuilder q = new StringBuilder();
-        for (Map.Entry<String, String> e : params.entrySet()) {
-            if (q.length() > 0) q.append('&');
-            q.append(enc(e.getKey())).append('=').append(enc(e.getValue()));
-        }
-        if (sec == Sec.SIGNED) {
-            if (q.length() > 0) q.append('&');
-            q.append("recvWindow=").append(cfg.recvWindowMs());
-            q.append("&timestamp=").append(System.currentTimeMillis() + timeOffsetMs);
-            String sig = signer.sign(q.toString());
-            q.append("&signature=").append(sig);
-        }
-        URI uri = URI.create(cfg.baseUrl() + path + (q.length() > 0 ? "?" + q : ""));
-        HttpRequest.Builder rb = HttpRequest.newBuilder(uri).timeout(Duration.ofMillis(cfg.requestTimeoutMs()))
-                .method(method, HttpRequest.BodyPublishers.noBody());
-        if (sec != Sec.NONE) rb.header(H_APIKEY, apiKey);
-        long t0 = System.nanoTime();
-        HttpResponse<String> resp;
-        try {
-            resp = http.send(rb.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-        } catch (HttpConnectTimeoutException e) {
-            throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": connect timeout", true, 0L, null);
-        } catch (ConnectException e) {
-            throw new GatewayException(ErrorKind.OTHER, 0, 0, method + " " + path + ": khong ket noi duoc", true, 0L, null);
-        } catch (HttpTimeoutException e) {
-            throw new GatewayException(ErrorKind.TIMEOUT_UNKNOWN_STATE, 0, 0, method + " " + path + ": timeout sau "
-                    + cfg.requestTimeoutMs() + " ms", !mutating, 0L, null);
-        } catch (IOException e) {
-            throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
-                    method + " " + path + ": IO " + e.getClass().getSimpleName(), !mutating, 0L, null);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new GatewayException(mutating ? ErrorKind.TIMEOUT_UNKNOWN_STATE : ErrorKind.OTHER, 0, 0,
-                    method + " " + path + ": interrupted", !mutating, 0L, null);
-        }
+        if (firstIo != null) LOG.warn("[C3-HTTP] GET retry OK path={} cause={}", path, ioDetail(firstIo));
         long latMs = (System.nanoTime() - t0) / 1_000_000L;
         rate.onHeaders(intHeader(resp, "X-MBX-USED-WEIGHT-1M"), intHeader(resp, "X-MBX-ORDER-COUNT-10S"),
                 intHeader(resp, "X-MBX-ORDER-COUNT-1M"));
@@ -589,6 +620,33 @@ public final class C3LiveClient implements ExchangeGateway {
         ErrorKind kind = ErrorMapper.kindFor(st, code);
         throw new GatewayException(kind, st, code, method + " " + path + ": " + shortMsg(msg), ErrorMapper.definitelyNotExecuted(kind),
                 retryAfterMs, null);
+    }
+
+    /**
+     * [HOTFIX-NET1] Doc gia tri env bat/tat thu lai GET.
+     *
+     * @param v gia tri env (null / rong = mac dinh BAT)
+     * @return false neu v la "0", "false", "off" (khong phan biet hoa thuong); con lai true
+     */
+    static boolean getRetryEnabled(String v) {
+        if (v == null) return true;
+        String t = v.trim().toLowerCase(java.util.Locale.ROOT);
+        return !(t.equals("0") || t.equals("false") || t.equals("off"));
+    }
+
+    /**
+     * [HOTFIX-NET1] Mo ta IOException de chan doan: ten lop + message (cat 200 ky tu). Bo query / signature / api key
+     * neu lot vao message (khong bao gio in URL co query).
+     *
+     * @param e loi IO
+     * @return "TenLop: message" da lam sach
+     */
+    String ioDetail(Throwable e) {
+        String m = e.getMessage();
+        if (m == null) m = "-";
+        if (apiKey != null && !apiKey.isEmpty()) m = m.replace(apiKey, "<KEY>");
+        m = m.replaceAll("\\?\\S*", "?<Q>").replaceAll("(?i)(signature|timestamp)=\\S*", "$1=<X>");
+        return e.getClass().getSimpleName() + ": " + shortMsg(m);
     }
 
     @SuppressWarnings("deprecation")

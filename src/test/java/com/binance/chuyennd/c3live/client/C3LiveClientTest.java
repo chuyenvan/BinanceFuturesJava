@@ -63,6 +63,9 @@ public class C3LiveClientTest {
         Resp(int s, String b) { status = s; body = b; }
         Resp h(String k, String v) { headers.put(k, v); return this; }
         Resp delay(long d) { delayMs = d; return this; }
+        /** [HOTFIX-NET1] gui header Content-Length 100 roi chi 2 byte va dong => client gap IOException sau khi co header. */
+        boolean broken;
+        Resp broken() { broken = true; return this; }
     }
 
     HttpServer srv;
@@ -83,6 +86,14 @@ public class C3LiveClientTest {
             if (r.path.equals("/fapi/v1/time")) p = new Resp(200, "{\"serverTime\":" + (System.currentTimeMillis() + serverOffsetMs) + "}");
             else p = handler.apply(r);
             if (p.delayMs > 0) { try { Thread.sleep(p.delayMs); } catch (InterruptedException ignored) { } }
+            if (p.broken) {
+                ex.sendResponseHeaders(200, 100);
+                OutputStream os = ex.getResponseBody();
+                os.write(new byte[]{'{', '"'});
+                os.flush();
+                ex.close();
+                return;
+            }
             byte[] b = p.body.getBytes(StandardCharsets.UTF_8);
             for (Map.Entry<String, String> h : p.headers.entrySet()) ex.getResponseHeaders().add(h.getKey(), h.getValue());
             ex.getResponseHeaders().add("Content-Type", "application/json");
@@ -122,6 +133,14 @@ public class C3LiveClientTest {
     }
 
     C3LiveClient client() { return client(RateGuard.defaults(), 3_000L); }
+
+    /** [HOTFIX-NET1] client chi dinh ro co thu lai GET khong. */
+    C3LiveClient client(boolean getRetry) {
+        C3LiveClientConfig cfg = C3LiveClientConfig.builder().baseUrl("http://127.0.0.1:" + srv.getAddress().getPort())
+                .requestTimeoutMs(3_000L).connectTimeoutMs(1_000L).rateMaxWaitMs(0L).build();
+        return new C3LiveClient(cfg, C3LiveKeys.ofForTest(KEY, SECRET), RateGuard.defaults(),
+                new OrderAuditLog(OrderAuditLog.LIVE_TAG, auditLines::add), getRetry);
+    }
 
     /** Kiem chu ky DOC LAP (javax.crypto truc tiep, khong qua HmacSigner). */
     static boolean signatureOk(Req r) throws Exception {
@@ -476,5 +495,133 @@ public class C3LiveClientTest {
         assertEquals("MARK_PRICE", e.stopWorkingType());
         assertFalse(e.toString().contains("SECRET"));
         assertTrue(Collections.disjoint(Collections.singleton(e.toString()), Collections.singleton(KEY)));
+    }
+
+    // ------------------------------------------------------------------ [HOTFIX-NET1] GET thu lai 1 lan khi IOException
+
+    static final String POS_JSON = "[{\"symbol\":\"ETHUSDT\",\"positionSide\":\"BOTH\",\"positionAmt\":\"0.250\",\"entryPrice\":\"2500\","
+            + "\"markPrice\":\"2510\",\"unRealizedProfit\":\"2.5\",\"notional\":\"627.5\",\"updateTime\":1761400000000}]";
+
+    long count(String path) { return reqs.stream().filter(x -> x.path.equals(path)).count(); }
+
+    List<Req> of(String path) {
+        List<Req> out = new ArrayList<>();
+        for (Req r : reqs) if (r.path.equals(path)) out.add(r);
+        return out;
+    }
+
+    List<String> logLines(String needle) {
+        List<String> out = new ArrayList<>();
+        for (ILoggingEvent e : logs.list) if (e.getFormattedMessage().contains(needle)) out.add(e.getFormattedMessage());
+        return out;
+    }
+
+    @Test
+    public void net1GetIoThenOkRetriesOnceResigned() throws Exception {
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        handler = r -> r.path.equals("/fapi/v3/positionRisk") && n.getAndIncrement() == 0
+                ? new Resp(200, "").delay(20L).broken() : new Resp(200, POS_JSON);
+        C3LiveClient c = client(true);
+        assertEquals(0, new BigDecimal("0.25").compareTo(c.positions().get(0).getPositionAmt()));
+        List<Req> pr = of("/fapi/v3/positionRisk");
+        assertEquals("dung 2 lan gui", 2, pr.size());
+        assertTrue(signatureOk(pr.get(0)));
+        assertTrue(signatureOk(pr.get(1)));
+        assertTrue("timestamp moi", Long.parseLong(pr.get(1).param("timestamp")) > Long.parseLong(pr.get(0).param("timestamp")));
+        assertNotEquals("khong lap chu ky cu", pr.get(0).param("signature"), pr.get(1).param("signature"));
+        List<String> w = logLines("[C3-HTTP] GET retry OK");
+        assertEquals(1, w.size());
+        assertTrue(w.get(0), w.get(0).startsWith("[C3-HTTP] GET retry OK path=/fapi/v3/positionRisk cause="));
+        assertTrue(w.get(0), w.get(0).contains("IOException"));
+        assertFalse(w.get(0), w.get(0).contains("?"));
+        assertFalse(w.get(0), w.get(0).contains("signature"));
+        assertFalse(w.get(0), w.get(0).contains("timestamp"));
+    }
+
+    @Test
+    public void net1GetIoTwiceSameAsOld() {
+        handler = r -> r.path.equals("/fapi/v3/positionRisk") ? new Resp(200, "").broken() : new Resp(404, err(-1, "x"));
+        try { client(true).positions(); fail(); }
+        catch (GatewayException e) {
+            assertEquals(ErrorKind.OTHER, e.getKind());
+            assertTrue(e.isDefinitelyNotExecuted());
+            assertTrue(e.getMessage(), e.getMessage().contains("GET /fapi/v3/positionRisk: IO "));
+            assertFalse(e.getMessage(), e.getMessage().contains("?"));
+        }
+        assertEquals("dung 2 lan gui", 2, count("/fapi/v3/positionRisk"));
+        assertTrue(logLines("[C3-HTTP] GET retry OK").isEmpty());
+    }
+
+    @Test
+    public void net1GetTimeoutNoRetry() {
+        handler = r -> new Resp(200, POS_JSON).delay(1_500L);
+        C3LiveClientConfig cfg = C3LiveClientConfig.builder().baseUrl("http://127.0.0.1:" + srv.getAddress().getPort())
+                .requestTimeoutMs(300L).connectTimeoutMs(1_000L).rateMaxWaitMs(0L).build();
+        C3LiveClient c = new C3LiveClient(cfg, C3LiveKeys.ofForTest(KEY, SECRET), RateGuard.defaults(),
+                new OrderAuditLog(OrderAuditLog.LIVE_TAG, auditLines::add), true);
+        try { c.positions(); fail(); }
+        catch (GatewayException e) {
+            assertEquals(ErrorKind.TIMEOUT_UNKNOWN_STATE, e.getKind());
+            assertTrue("GET timeout van notExecuted nhu cu", e.isDefinitelyNotExecuted());
+        }
+        assertEquals("timeout KHONG thu lai", 1, count("/fapi/v3/positionRisk"));
+    }
+
+    @Test
+    public void net1PostIoNoRetryUnknownState() {
+        handler = r -> r.path.equals("/fapi/v1/order") ? new Resp(200, "").broken() : new Resp(404, err(-1, "x"));
+        try { client(true).newMarketOrder("BTCUSDT", Side.BUY, BigDecimal.ONE, "c3-io-1", false); fail(); }
+        catch (GatewayException e) {
+            assertEquals(ErrorKind.TIMEOUT_UNKNOWN_STATE, e.getKind());
+            assertFalse(e.isDefinitelyNotExecuted());
+        }
+        assertEquals("POST KHONG thu lai", 1, count("/fapi/v1/order"));
+    }
+
+    @Test
+    public void net1PutDeleteIoNoRetry() {
+        handler = r -> new Resp(200, "").broken();
+        try { client(true).keepAliveUserStream("lk123"); fail(); }
+        catch (GatewayException e) { assertEquals(ErrorKind.TIMEOUT_UNKNOWN_STATE, e.getKind()); }
+        assertEquals("PUT KHONG thu lai", 1, reqs.stream().filter(x -> x.method.equals("PUT")).count());
+        try { client(true).cancelOrder("BTCUSDT", "c3-io-2"); fail(); }
+        catch (GatewayException e) { assertEquals(ErrorKind.TIMEOUT_UNKNOWN_STATE, e.getKind()); }
+        assertEquals("DELETE KHONG thu lai", 1, reqs.stream().filter(x -> x.method.equals("DELETE")).count());
+    }
+
+    @Test
+    public void net1FlagOffSameAsOld() {
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        handler = r -> r.path.equals("/fapi/v3/positionRisk") && n.getAndIncrement() == 0
+                ? new Resp(200, "").broken() : new Resp(200, POS_JSON);
+        try { client(false).positions(); fail(); }
+        catch (GatewayException e) {
+            assertEquals(ErrorKind.OTHER, e.getKind());
+            assertTrue(e.isDefinitelyNotExecuted());
+        }
+        assertEquals("flag tat: 1 lan gui", 1, count("/fapi/v3/positionRisk"));
+        assertTrue(logLines("[C3-HTTP] GET retry OK").isEmpty());
+        assertEquals(1, logLines("[C3-HTTP] GET thu lai 1 lan khi IOException (khong phai timeout): TAT").size());
+    }
+
+    @Test
+    public void net1FlagParsingAndIoDetailSanitized() {
+        assertTrue(C3LiveClient.getRetryEnabled(null));
+        assertTrue(C3LiveClient.getRetryEnabled("1"));
+        assertTrue(C3LiveClient.getRetryEnabled(""));
+        assertFalse(C3LiveClient.getRetryEnabled("0"));
+        assertFalse(C3LiveClient.getRetryEnabled(" FALSE "));
+        assertFalse(C3LiveClient.getRetryEnabled("off"));
+        C3LiveClient c = client(true);
+        String d = c.ioDetail(new java.io.IOException("boom GET https://x/fapi/v3/positionRisk?recvWindow=5000&timestamp=1&signature=abc key "
+                + KEY + " signature=def"));
+        assertTrue(d, d.startsWith("IOException: boom GET https://x/fapi/v3/positionRisk?<Q>"));
+        assertFalse(d, d.contains(KEY));
+        assertFalse(d, d.contains("abc"));
+        assertFalse(d, d.contains("def"));
+        assertEquals("IOException: -", c.ioDetail(new java.io.IOException((String) null)));
+        StringBuilder big = new StringBuilder();
+        for (int i = 0; i < 500; i++) big.append('x');
+        assertEquals("IOException: ".length() + 200, c.ioDetail(new java.io.IOException(big.toString())).length());
     }
 }
