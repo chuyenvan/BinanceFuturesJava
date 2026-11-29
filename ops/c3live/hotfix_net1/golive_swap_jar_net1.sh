@@ -19,13 +19,16 @@ HFKS_JAR=/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3f
 NET1_JAR=${NET1_JAR:-/home/ubuntu/claude_master/v12/jar/binance-java-sdk-1.2.4.jar_v12_r4u3fin2_hotfixks_net1}
 MODE=${MODE:-swap}
 
-# net1_flat_ok <API> : 0 neu doc san OK va tk con 0 vi the + 0 lenh + 0 algo
+# net1_flat_ok <API> : 0 neu doc san OK va tk con 0 vi the + 0 lenh + 0 algo + so c3 0 leg/cum chua giai quyet (C3_UNRESOLVED=0)
+#   Gioi han (TOCTOU): kiem 1 lan TRUOC script goc; script goc khong co diem chen truoc buoc stop => owner chi swap khi
+#   KILLSW HOURLY open=0 va dong [GATE] vua in n_pass=0 (xem DEV_NET1.md). Script goc van an toan voi vi the mo.
 net1_flat_ok() {
   local a=$1 v
   v() { echo "$a" | sed -n "s/^$1=//p" | head -1; }
   echo "$a" | grep -qx END_API || return 1
   echo "$a" | grep -q '^ERR=' && return 1
-  [ "$(v API_OK)" = 1 ] && [ "$(v POS_TOTAL)" = 0 ] && [ "$(v ORD_TOTAL)" = 0 ] && [ "$(v ALGO_TOTAL)" = 0 ]
+  [ "$(v API_OK)" = 1 ] && [ "$(v POS_TOTAL)" = 0 ] && [ "$(v ORD_TOTAL)" = 0 ] && [ "$(v ALGO_TOTAL)" = 0 ] \
+    && [ "$(v C3_UNRESOLVED | cut -d' ' -f1)" = 0 ]
 }
 [ "${NET1_LIB_ONLY:-0}" = 1 ] && return 0 2>/dev/null
 
@@ -34,8 +37,8 @@ case "$MODE" in swap|rollback) ;; *) echo "MODE phai la swap | rollback"; exit 1
 if [ "$MODE" = swap ]; then
   . "$OPS/golive_lib.sh"
   API=$(gl_api242 scope) || { echo "TU CHOI: ssh 242 loi (doc san)"; exit 1; }
-  echo "$API" | grep -E '^(API_OK|POS_TOTAL|POS_LIST|ORD_TOTAL|ALGO_TOTAL|ERR)' | sed 's/^/   san tk con: /'
-  net1_flat_ok "$API" || { echo "TU CHOI: tk con KHONG phang (vi the / lenh / algo != 0 hoac doc loi) - cho phang roi chay lai"; exit 1; }
+  echo "$API" | grep -E '^(API_OK|POS_TOTAL|POS_LIST|ORD_TOTAL|ALGO_TOTAL|C3_UNRESOLVED|ERR)' | sed 's/^/   san tk con: /'
+  net1_flat_ok "$API" || { echo "TU CHOI: tk con KHONG phang (vi the / lenh / algo / C3_UNRESOLVED != 0 hoac doc loi) - cho phang roi chay lai"; exit 1; }
   echo "OK tk con phang (0 vi the, 0 lenh, 0 algo)"
 fi
 exec env SJ_OLD_MD5=$HFKS_MD5 SJ_NEW_MD5=$NET1_MD5 SJ_OLD_JAR=$HFKS_JAR SJ_NEW_JAR=$NET1_JAR MODE=$MODE \
