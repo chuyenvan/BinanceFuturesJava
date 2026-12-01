@@ -1,0 +1,1601 @@
+{
+ "D": "2026-11-30",
+ "bac": "VANG",
+ "bac_muc": {
+  "D1": "XANH",
+  "D2": "XANH",
+  "D3": "XANH",
+  "D4": "XANH",
+  "I1": "XANH",
+  "I10": "XANH",
+  "I11": "XANH",
+  "I12": "XANH",
+  "I2": "XANH",
+  "I3": "XANH",
+  "I4": "XANH",
+  "I5": "XANH",
+  "I6": "XANH",
+  "I7": "XANH",
+  "I8": "XANH",
+  "I9": "XANH",
+  "K1": "VANG",
+  "K2": "VANG",
+  "K3": "XANH",
+  "K4": "XANH",
+  "K5": "XANH",
+  "K6": "XANH",
+  "K7": "XANH",
+  "L-S": "XANH",
+  "L-S2": "XANH",
+  "M-E": "XANH",
+  "M-E0": "XANH",
+  "M-G": "XANH",
+  "M-S": "XANH",
+  "M-T": "XANH",
+  "M-X": "XANH"
+ },
+ "bao_owner_ngay": [],
+ "cham_luc": "2026-12-01T09:17:37+07:00",
+ "cong_cu_sha256_12": "364ee37d866e",
+ "dau": "PILOT-M D=2026-11-30 cham_luc=2026-12-01T09:17:37+07:00 bac=VANG prereg=2a21fe35+E1+E2+E3 cong_cu=364ee37d866e",
+ "du_lieu": {
+  "dong_khong_parse_theo_mau": {},
+  "dong_parse_theo_mau": {
+   "BANNER": 1,
+   "KS_HOURLY": 24,
+   "MAINCLASS": 1,
+   "MKT": 1440,
+   "RECON_H": 25,
+   "RECON_START": 1,
+   "RECOV": 1,
+   "TSX_FLAG": 2,
+   "TSX_STATUS": 25
+  },
+  "dong_trung_bo": 0,
+  "files": [
+   "full.log@1796088180_109148088.gz"
+  ],
+  "gio_khong_co_dong": [],
+  "horizon": "2026-12-01 08:23:06.124",
+  "ly_do_pull": "",
+  "ly_do_trang_thai": "",
+  "max_ts": null,
+  "pull_ok": true,
+  "so_dong_cua_so": 39650,
+  "thoi_gian_chay_s": 17.0,
+  "trang_thai_cum_ok": true,
+  "vi_du_khong_parse": {}
+ },
+ "hai_ngay_vang_lien_tiep_cung_muc": [],
+ "muc": {
+  "D1": {
+   "mau": 0,
+   "mo_ta": {
+    "gia_tri_15M_leg_DCA": [],
+    "so_dong_SKIP_ORDER_DCA_REJECT": 0
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "D2": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "D3": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "D4": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I1": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I10": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I11": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I12": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I2": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I3": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I4": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I5": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I6": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I7": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "I8": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "I9": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "K1": {
+   "mau": 1,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 1,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [
+    {
+     "dong_log": "30/11/2026 21:44:51.041 WARN  [ThreadManagerOrder] c.b.c.c.r.C3LiveRuntime: [C3-LIVE] khoi dong adapter=LIVE gateway=c3scope(live) book=run/c3live_book.json cum=0 leg_treo=0 c3_capital=5000.0 tai_khoan=CHINH(pham vi c3) killSwitchArmed=true X14=true stream=ws",
+     "ly_do": "co banner khoi dong JVM (restart) trong ngay D",
+     "symbol": null,
+     "t": "2026-11-30 21:44:51.041"
+    }
+   ],
+   "trang_thai": "VI_PHAM"
+  },
+  "K2": {
+   "mau": 721,
+   "mo_ta": {
+    "cron_cuoi": "2026-12-01 09:16:10.000",
+    "so_dong_TOM_TAT": 720,
+    "so_luot_doc_hong": 1
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 277,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [
+    {
+     "dong_log": "[2026-11-30 21:46:13] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1596MB jar=55fe7e20 pause=1 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:46:13.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:48:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1589MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:48:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:50:14] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1590MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:50:14.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:52:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1590MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:52:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:54:13] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1573MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:54:13.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:56:13] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1559MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:56:13.000"
+    },
+    {
+     "dong_log": "[2026-11-30 21:58:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1562MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 21:58:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:00:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1571MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:00:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:02:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1829MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:02:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:04:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1832MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:04:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:06:14] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1830MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:06:14.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:08:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1831MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:08:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:10:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1827MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:10:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:12:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1830MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:12:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:14:13] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1827MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:14:13.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:16:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1829MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:16:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:18:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1833MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:18:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:20:13] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1834MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:20:13.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:22:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1832MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:22:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1834MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:24:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:26:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1831MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:26:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:28:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1836MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:28:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:30:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1833MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao= so_process_v_t_m=2",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:30:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:32:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1838MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:32:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:34:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1843MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:34:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:36:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1841MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:36:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:38:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1843MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:38:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:40:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1841MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:40:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:42:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1839MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:42:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:44:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1835MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:44:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:46:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1835MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:46:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:48:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1838MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:48:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:50:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1835MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:50:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:52:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1834MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:52:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:54:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1833MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:54:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:56:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1832MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:56:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 22:58:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1832MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 22:58:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:00:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1830MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:00:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:02:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1855MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:02:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:04:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1857MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:04:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:06:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1858MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:06:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:08:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1858MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:08:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:10:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1856MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:10:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:12:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1858MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:12:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:14:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1857MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:14:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:16:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1855MB jar=55fe7e20 pause=0 tre_gia=1/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:16:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:18:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1852MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:18:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:20:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:20:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:22:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1857MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:22:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1858MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:24:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:26:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1860MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:26:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:28:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1860MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:28:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:30:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1852MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:30:12.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:32:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:32:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:34:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1940MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:34:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:36:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:36:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:38:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:38:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:40:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:40:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:42:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:42:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:44:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1939MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:44:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:46:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:46:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:48:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:48:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:50:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:50:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:52:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1928MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:52:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:54:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:54:10.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:56:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1928MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:56:11.000"
+    },
+    {
+     "dong_log": "[2026-11-30 23:58:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-11-30 23:58:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:00:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:00:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:02:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:02:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:04:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:04:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:06:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:06:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:08:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:08:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:10:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1924MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:10:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:12:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:12:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:14:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:14:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:16:09] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:16:09.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:18:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:18:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:20:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1923MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:20:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:22:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1923MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:22:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1923MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:24:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:26:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1923MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:26:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:28:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:28:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:30:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1920MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:30:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:32:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:32:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:34:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:34:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:36:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:36:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:38:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:38:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:40:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:40:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:42:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1940MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:42:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:44:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:44:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:46:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:46:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:48:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:48:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:50:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:50:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:52:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1932MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:52:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:54:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:54:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:56:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:56:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 00:58:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 00:58:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:00:14] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:00:14.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:02:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:02:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:04:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1855MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:04:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:06:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1857MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:06:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:08:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1856MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:08:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:10:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1849MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:10:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:12:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1851MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:12:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:14:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1853MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:14:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:16:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:16:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:18:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:18:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:20:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1848MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao= so_process_v_t_m=2",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:20:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:22:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:22:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:24:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:26:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1854MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:26:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:28:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1856MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:28:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:30:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1846MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:30:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:32:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:32:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:34:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1934MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:34:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:36:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:36:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:38:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1935MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:38:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:40:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1932MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:40:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:42:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=1/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:42:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:44:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1943MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:44:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:46:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:46:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:48:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1940MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:48:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:50:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1938MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:50:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:52:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1942MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:52:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:54:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1941MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:54:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:56:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1942MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:56:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 01:58:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1942MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 01:58:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:00:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1940MB jar=55fe7e20 pause=0 tre_gia=1/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:00:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:02:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:02:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:04:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:04:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:06:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:06:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:08:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1938MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:08:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:10:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1932MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao= so_process_v_t_m=2",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:10:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:12:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:12:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:14:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:14:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:16:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:16:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:18:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:18:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:20:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1933MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:20:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:22:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:22:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:24:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:26:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1938MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:26:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:28:09] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:28:09.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:30:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1934MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:30:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:32:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1943MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:32:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:34:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1938MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:34:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:36:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1940MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:36:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:38:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1943MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:38:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:40:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1939MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:40:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:42:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1939MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:42:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:44:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:44:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:46:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:46:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:48:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1935MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:48:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:50:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1935MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:50:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:52:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:52:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:54:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1936MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:54:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:56:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1938MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:56:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 02:58:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1937MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 02:58:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:00:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:00:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:02:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1935MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:02:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:04:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1932MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:04:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:06:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:06:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:08:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1934MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:08:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:10:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1922MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:10:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:12:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1928MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:12:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:14:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:14:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:16:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:16:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:18:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:18:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:20:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:20:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:22:09] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:22:09.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:24:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:26:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:26:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:28:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1917MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:28:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:30:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1916MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao= so_process_v_t_m=2",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:30:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:32:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:32:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:34:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:34:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:36:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:36:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:38:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:38:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:40:12] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:40:12.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:42:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:42:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:44:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:44:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:46:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1932MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:46:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:48:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:48:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:50:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:50:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:52:15] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:52:15.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:54:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1930MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:54:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:56:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1928MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:56:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 03:58:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1931MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 03:58:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:00:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/61 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:00:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:02:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/60 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:02:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:04:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:04:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:06:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1924MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:06:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:08:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:08:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:10:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:10:11.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:12:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:12:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:14:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1928MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:14:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:16:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1927MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:16:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:18:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1920MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:18:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:20:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1926MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:20:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:22:10] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1925MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:22:10.000"
+    },
+    {
+     "dong_log": "[2026-12-01 04:24:11] TOM TAT: adapter=live C3_CAPITAL=5000 push=ON latch=NONE so_c3=0cum LEGACY=43 mem=1929MB jar=55fe7e20 pause=0 tre_gia=0/59 deadman=OK tk=SUB key=<X> tmb=<X> dd=<X> khan=0 eq=<X> tmb0=<X> khan_canh_bao=0",
+     "ly_do": "jar=55fe7e20",
+     "symbol": null,
+     "t": "2026-12-01 04:24:11.000"
+    }
+   ],
+   "trang_thai": "VI_PHAM"
+  },
+  "K3": {
+   "mau": 26,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "DAT"
+  },
+  "K4": {
+   "mau": 2,
+   "mo_ta": {
+    "flag": "OFF",
+    "so_dong_status": 25
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "DAT"
+  },
+  "K5": {
+   "mau": 1,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "DAT"
+  },
+  "K6": {
+   "mau": 3,
+   "mo_ta": {
+    "ERROR": 0,
+    "KHAN": 0,
+    "LATCH": 0
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "DAT"
+  },
+  "K7": {
+   "ly_do": "Q4: oracle_seen chi ghi tren 242; bang chung gian tiep = K2 deadman=OK",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "L-S": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "L-S2": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "M-E": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "M-E0": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "M-G": {
+   "ly_do": "chua co cong cu Vision/rig duoc A1 duyet",
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KCD_CAU_TRUC"
+  },
+  "M-S": {
+   "mau": 0,
+   "mo_ta": {
+    "S5_S6": "KCD_CAU_TRUC (R3: chua co quy trinh chep exchangeInfo hang ngay)",
+    "hard_VI_PHAM": 0,
+    "so_leg_S1b_TIER": 0,
+    "theo_doi_C_ngam_tren_C3CAP_tru_1": {
+     "n": 0
+    },
+    "theo_doi_L_S_L_S2": "KCD_CAU_TRUC (chua co cong cu Vision/rig duoc A1 duyet)"
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "M-T": {
+   "mau": 0,
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  },
+  "M-X": {
+   "mau": 0,
+   "mo_ta": {
+    "dem": {
+     "C2_WARN": 0,
+     "E2021": 0,
+     "E4130": 0,
+     "GUI_LAI": 0,
+     "KHONG_KHOP": 0,
+     "LATCH": 0,
+     "TU_CHOI": 0,
+     "UNKNOWN": 0
+    },
+    "nguong": {
+     "c2Slip": 0.025,
+     "c2Warn": 0.017,
+     "nguon": "mac dinh code (CHUA XAC NHAN, chua co dong C2_WARN)"
+    },
+    "so_leg_s_in_gt_0.017": 0,
+    "so_leg_s_in_gt_0.025": 0,
+    "so_su_kien_gt_c2Slip_24h_truot_max": 0,
+    "truot_ra_time_stop": {
+     "n": 0
+    },
+    "truot_ra_trailing": {
+     "n": 0
+    },
+    "truot_vao_luy_ke_tu_2026-11-24": {
+     "n": 0
+    },
+    "truot_vao_ngay": {
+     "n": 0
+    }
+   },
+   "so_khong_cham_duoc": 0,
+   "so_vi_pham": 0,
+   "su_kien_khong_cham_duoc": [],
+   "su_kien_vi_pham": [],
+   "trang_thai": "KHONG_CO_SU_KIEN"
+  }
+ },
+ "prereg": "2a21fe35+E1+E2+E3"
+}
