@@ -41,7 +41,7 @@ KCDC_TOOL = 'chua co cong cu Vision/rig duoc A1 duyet'
 OFFICIAL_DIR = os.path.expanduser('~/claude_master/v12/pilot_m')
 DEF_PULL = os.path.expanduser('~/claude_master/pull242')
 DEF_CRON = os.path.expanduser('~/claude_master/deploy/golive_monitor_cron.log')
-JAR = '01cfbb43'
+JAR = '55fe7e20'
 MAX_LIST = 200
 I10_CODE = {'TRAILING_STOP', 'TIME_STOP_168H', 'TRAILING_IMMEDIATE', 'STOP_LOST_61S', 'EXTERNAL', 'DELIST_SETTLE',
             'LIQUIDATION', 'ADL', 'LOST_FOREIGN', 'GHOST_CLEAR_OWNER', 'BOT_CLOSE'}
