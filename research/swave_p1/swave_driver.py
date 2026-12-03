@@ -20,6 +20,7 @@ Usage (cwd bat ky; export PATH=$HOME/.local/bin:$PATH):
   fetch TAG                  tai CHON LOC (result.json, printDone.csv, sim.out.gz, prof_run.properties, log) -> ~/kaggle_sim/out/<tag>
   parity                     so printDone swp1-off-a1 vs tsx-x14-a1 (md5 + so dong) -> state/PARITY_OK_A1.json | PARITY_FAIL_A1.json
   smoke TAG                  kiem ky thuat smoke (chi so dem, KHONG PnL)
+  [ERRATA3] --jar A|B: VA=A (480c9ea0), VB/VAB=B (sim-jar-swave-p1b, jards --jar B --code <sha>); tag jar B = swp1b-*.
   grid [--max-running 3] [--go]  luoi 24 run (VA/VB/VAB x 8 seed). CAN state/PARITY_OK_A1.json + state/A1_CODE_PASS.json
                              (MASTER ghi sau audit A1). Khong --go => chi in ke hoach. --go: tai o COMPLETE roi push
                              toi da 3 kernel dang chay; goi lai (vd moi 30-45') toi khi 24/24 fetched.
@@ -54,6 +55,12 @@ OLD_JAR_DS = "sim-jar-tsx"
 OLD_JAR_SHA = "cc0f9d11ef6b865e9070e79b3111f6786ca7008a8c4a3a28571f54322e1b1dfe"
 JAR_SHA = "4aa1f8ad838e49fc34c60c8eafc55dee8b08424d43efa590f8900eeec014d5f9"   # ~/src_wt_swave @ 265458b6
 CODE_SHA = "265458b6"
+JAR_MD5_A = "480c9ea0c9c3c1c58ea33ec1e9cbf8b9"
+# ERRATA3 (94cebdb3): o VA chay jar A (480c9ea0, A1_CODE PASS); OFF-B / VB / VAB chay jar B (sua V-B blocked_held),
+# dataset RIENG sim-jar-swave-p1b (khong ghi de jar A dang dung). Thong tin jar B doc tu state/jar_ds_b.json (lenh jards --jar B).
+JARS = {"A": dict(ds="sim-jar-swave-p1", state="jar_ds.json", parity="PARITY_OK_A1.json", prefix="swp1-"),
+        "B": dict(ds="sim-jar-swave-p1b", state="jar_ds_b.json", parity="PARITY_OK_A1_B.json", prefix="swp1b-")}
+ARM_JAR = {"VA": "A", "VB": "B", "VAB": "B"}
 PROF_SRC = "/home/ubuntu/claude_master/tsx/ds_sim-jar-tsx/prof_r4_kg0_k16_f015_g155.properties"
 SEEDS = ("a1", "s7", "s13", "s21", "s99", "s123", "s777", "s2024")
 BASE = "tsx-x14-%s"
@@ -202,14 +209,51 @@ def x14fund_patch(code):
     return code.replace(X14F_RES_ANCHOR, X14F_RES_ANCHOR + 'res["x14fund"] = _X14\n')
 
 
-def tag_of(arm, seed, smoke=False):
+def jar_of(arm, jar=None):
+    j = jar or ARM_JAR.get(arm) or "A"
+    if j not in JARS:
+        raise Stop("jar %r khong hop le" % j)
+    if arm in ARM_JAR and jar and jar != ARM_JAR[arm]:
+        raise Stop("arm %s phai dung jar %s (ERRATA3)" % (arm, ARM_JAR[arm]))
+    return j
+
+
+def jar_info(j):
+    """{ds, sha, md5, code} cua jar set j tu state/<jar_ds*.json> (A con kiem them hang so ghim)."""
+    p = os.path.join(STATE, JARS[j]["state"])
+    if not os.path.exists(p):
+        raise Stop("chua tao dataset jar %s (lenh jards --jar %s)" % (JARS[j]["ds"], j), 5)
+    d = json.load(open(p))
+    if d.get("ds", "").split("/")[-1] != JARS[j]["ds"]:
+        raise Stop("state %s ds khac %s" % (p, JARS[j]["ds"]), 5)
+    if j == "A" and (d.get("jar_sha256") != JAR_SHA or d.get("jar_md5") != JAR_MD5_A):
+        raise Stop("jar A khac ghim", 5)
+    return dict(ds=JARS[j]["ds"], sha=d["jar_sha256"], md5=d["jar_md5"], code=d["code_sha"])
+
+
+def a1_allowed(arm, j):
+    """O luoi arm duoc phep <=> co state/A1_CODE_PASS*.json liet ke arm trong "cells" VA jar_md5 == md5 jar cua arm."""
+    md5 = jar_info(j)["md5"]
+    for fn in sorted(os.listdir(STATE)):
+        if fn.startswith("A1_CODE_PASS") and fn.endswith(".json"):
+            try:
+                d = json.load(open(os.path.join(STATE, fn)))
+            except ValueError:
+                continue
+            if arm in (d.get("cells") or []) and d.get("jar_md5") == md5:
+                return fn
+    return None
+
+
+def tag_of(arm, seed, smoke=False, jar=None):
+    j = jar_of(arm, jar)
     if arm not in ARMS:
         raise Stop("arm %r khong hop le %s" % (arm, list(ARMS)))
     if seed not in SEEDS:
         raise Stop("seed %r khong hop le %s" % (seed, SEEDS))
     if smoke and arm not in ("VA", "VB"):
         raise Stop("smoke chi VA/VB")
-    return ("swp1-smk-" if smoke else "swp1-") + arm.lower() + "-" + seed
+    return JARS[j]["prefix"] + ("smk-" if smoke else "") + arm.lower() + "-" + seed
 
 
 RX_CFG = re.compile(r"^CFG = json\.loads\((.+)\)$", re.M)
@@ -233,9 +277,11 @@ def base_kernel(seed):
     return code, md, cfg
 
 
-def build(arm, seed, smoke=False, write=True):
+def build(arm, seed, smoke=False, write=True, jar=None):
     ks = ks_mod()
-    tag = tag_of(arm, seed, smoke)
+    j = jar_of(arm, jar)
+    ji = jar_info(j)
+    tag = tag_of(arm, seed, smoke, j)
     code0, md0, cfg0 = base_kernel(seed)
     add = ARMS[arm]
     clash = set(add) & set(cfg0["overrides"])
@@ -243,8 +289,8 @@ def build(arm, seed, smoke=False, write=True):
         raise Stop("khoa moi da co trong overrides nen: %s" % sorted(clash))
     cfg = dict(cfg0)
     cfg["tag"] = tag
-    cfg["jar_ds"] = JAR_DS
-    cfg["code_sha"] = CODE_SHA
+    cfg["jar_ds"] = ji["ds"]
+    cfg["code_sha"] = ji["code"]
     ov = dict(cfg0["overrides"])
     ov.update(add)
     cfg["overrides"] = ov
@@ -263,7 +309,7 @@ def build(arm, seed, smoke=False, write=True):
     old = ks.USER + "/" + OLD_JAR_DS
     if dss.count(old) != 1:
         raise Stop("dataset_sources nen khong co dung 1 %s" % old)
-    dss[dss.index(old)] = ks.USER + "/" + JAR_DS
+    dss[dss.index(old)] = ks.USER + "/" + ji["ds"]
     dss += [ks.USER + "/" + SNAP_DS, ks.USER + "/" + FSNAP_DS, ks.USER + "/" + MOC21_DS]
     md["dataset_sources"] = dss
     check(tag, code0, code, cfg0, cfg, md0, md, add)
@@ -277,7 +323,7 @@ def build(arm, seed, smoke=False, write=True):
         for fn in os.listdir(folder):
             if any(x in fn.lower() for x in ("env", "key", "privateconfig", "kaggle.json")):
                 raise Stop("file cam trong kernel folder: %s" % fn)
-    return dict(tag=tag, ref=ref, folder=folder, cfg=cfg, md=md, code=code, arm=arm, seed=seed, smoke=smoke)
+    return dict(tag=tag, ref=ref, folder=folder, cfg=cfg, md=md, code=code, arm=arm, seed=seed, smoke=smoke, jar=j, ji=ji)
 
 
 def check(tag, code0, code, cfg0, cfg, md0, md, add):
@@ -371,15 +417,15 @@ def jar_ds_ok():
     return j
 
 
-def push(arm, seed, smoke=False, repush=False):
+def push(arm, seed, smoke=False, repush=False, jar=None):
     ks = ks_mod()
-    b = build(arm, seed, smoke)
-    jar_ds_ok()
+    b = build(arm, seed, smoke, jar=jar)
     grid_cell = (arm != "OFF") and not smoke
     if grid_cell:
-        for need in ("PARITY_OK_A1.json", "A1_CODE_PASS.json"):
-            if not os.path.exists(os.path.join(STATE, need)):
-                raise Stop("o luoi %s can state/%s" % (b["tag"], need), 5)
+        if not os.path.exists(os.path.join(STATE, JARS[b["jar"]]["parity"])):
+            raise Stop("o luoi %s can state/%s" % (b["tag"], JARS[b["jar"]]["parity"]), 5)
+        if not a1_allowed(arm, b["jar"]):
+            raise Stop("o luoi %s: khong co A1_CODE_PASS*.json cho arm %s + jar md5 %s" % (b["tag"], arm, b["ji"]["md5"]), 5)
     if marker(b["tag"]) and not repush:
         raise Stop("%s da push" % b["tag"], 5)
     g = git_guard()
@@ -393,7 +439,8 @@ def push(arm, seed, smoke=False, repush=False):
     r = ks._api().kernels_push(b["folder"])
     log.info("PUSHED %s -> %s", b["ref"], getattr(r, "url", r))
     j = dict(tag=b["tag"], ref=b["ref"], arm=arm, seed=seed, smoke=smoke, ts_push=time.time(),
-             overrides_add=ARMS[arm], jar_sha256=JAR_SHA, code_sha=CODE_SHA)
+             overrides_add=ARMS[arm], jar=b["jar"], jar_sha256=b["ji"]["sha"], jar_md5=b["ji"]["md5"],
+             code_sha=b["ji"]["code"])
     j.update(g)
     save_marker(b["tag"], j)
     return b["ref"]
@@ -456,7 +503,7 @@ def fetch(tag):
     rj = os.path.join(dest, "result.json")
     res = json.load(open(rj)) if os.path.exists(rj) else {}
     m.update(ts_fetch=time.time(), ok=res.get("ok"), java_rc=res.get("java_rc"), dest=dest,
-             jar_ok=res.get("jar_sha256") == JAR_SHA, mapper=res.get("symbol_mapper"),
+             jar_ok=res.get("jar_sha256") == m.get("jar_sha256", JAR_SHA), mapper=res.get("symbol_mapper"),
              ho5_mapper=res.get("ho5_mapper"), ho5_funding=res.get("ho5_funding"))
     save_marker(tag, m)
     log.info("FETCH %s ok=%s jar_ok=%s mapper=%s", tag, res.get("ok"), m["jar_ok"], res.get("symbol_mapper"))
@@ -473,11 +520,11 @@ def overlay_errs(res):
     return e
 
 
-def tech_errs(dest, res):
+def tech_errs(dest, res, want_sha=JAR_SHA):
     e = overlay_errs(res)
     if res.get("ok") is not True:
         e.append("result.ok != true")
-    if res.get("jar_sha256") != JAR_SHA:
+    if res.get("jar_sha256") != want_sha:
         e.append("jar_sha256 != ghim")
     if not isinstance(res.get("symbol_mapper"), int) or res["symbol_mapper"] < 800:
         e.append("mapper < 800")
@@ -494,27 +541,31 @@ def nlines(p):
         return sum(1 for _ in f)
 
 
-def cmd_parity():
+def cmd_parity(jar="A"):
     ks = ks_mod()
-    tag = tag_of("OFF", "a1")
+    ji = jar_info(jar)
+    tag = tag_of("OFF", "a1", jar=jar)
     dest = os.path.join(ks.OUTDIR, ks.slug(tag))
     ref = os.path.join(ks.OUTDIR, ks.slug(BASE % "a1"))
     res = json.load(open(os.path.join(dest, "result.json")))
-    errs = tech_errs(dest, res)
+    errs = tech_errs(dest, res, ji["sha"])
     pa, pb = os.path.join(dest, "storage", "printDone.csv"), os.path.join(ref, "storage", "printDone.csv")
     info = dict(tag=tag, ref=BASE % "a1", md5_new=md5f(pa), md5_ref=md5f(pb), lines_new=nlines(pa), lines_ref=nlines(pb),
-                n_trades_new=res.get("n_trades"), jar_sha256=res.get("jar_sha256"), code_sha=CODE_SHA, tech_errs=errs)
+                n_trades_new=res.get("n_trades"), jar_sha256=res.get("jar_sha256"), jar_md5=ji["md5"], code_sha=ji["code"],
+                tech_errs=errs)
     if info["md5_new"] != info["md5_ref"]:
         a, b = open(pa, "rb").read().splitlines(), open(pb, "rb").read().splitlines()
         first = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
         info["first_diff_line"] = first
         log.info("so dong khac (tren min) = %d", sum(1 for x, y in zip(a, b) if x != y))
     ok = not errs and info["md5_new"] == info["md5_ref"] and info["lines_new"] == info["lines_ref"]
-    for f in ("PARITY_OK_A1.json", "PARITY_FAIL_A1.json"):
+    okf = JARS[jar]["parity"]
+    failf = okf.replace("PARITY_OK", "PARITY_FAIL")
+    for f in (okf, failf):
         p = os.path.join(STATE, f)
         if os.path.exists(p):
             os.remove(p)
-    out = os.path.join(STATE, "PARITY_OK_A1.json" if ok else "PARITY_FAIL_A1.json")
+    out = os.path.join(STATE, okf if ok else failf)
     with open(out, "w") as f:
         json.dump(info, f, indent=1)
     log.info("PARITY %s %s", "OK" if ok else "FAIL", json.dumps(info))
@@ -530,7 +581,7 @@ def cmd_smoke(tag):
     m = marker(tag) or {}
     dest = os.path.join(ks.OUTDIR, ks.slug(tag))
     res = json.load(open(os.path.join(dest, "result.json")))
-    errs = tech_errs(dest, res)
+    errs = tech_errs(dest, res, m.get("jar_sha256", JAR_SHA))
     prof = {}
     pp = os.path.join(dest, "prof_run.properties")
     if os.path.exists(pp):
@@ -597,6 +648,14 @@ def cmd_smoke(tag):
         errs.append("VB co chan SMALLWAVE")
     if arm == "VA" and cnt["block_legs_dev"] > 0:
         errs.append("VA co SWAVE_BLOCK")
+    gv = gate_ratio_quarters(so)
+    gb = gate_ratio_quarters(os.path.join(ks.OUTDIR, ks.slug(BASE % "a1"), "logs", "sim.out"))
+    cnt["gate_pass_total_var"] = sum(v[0] for v in gv.values())
+    cnt["gate_pass_total_base"] = sum(v[0] for v in gb.values())
+    cnt["gate_pass_quarter_var_vs_base"] = {q: [gv.get(q, (0, 0))[0], gb.get(q, (0, 0))[0]] for q in sorted(set(gv) | set(gb))}
+    for ln in open(so, errors="ignore"):
+        if "[SWAVE] admitOn=" in ln:
+            cnt["swave_summary_run"] = ln[ln.find("admitOn="):].strip()
     out = dict(tag=tag, arm=arm, tech_errs=errs, counts=cnt, ok=not errs)
     with open(os.path.join(STATE, "SMOKE_%s.json" % tag), "w") as f:
         json.dump(out, f, indent=1)
@@ -605,17 +664,42 @@ def cmd_smoke(tag):
         raise Stop("smoke fail", 6)
 
 
+def gate_ratio_quarters(p):
+    """dong [GATE-RATIO] cuoi run: {quy: (pass, seen)} (so dem ung vien gate, KHONG PnL)."""
+    q = {}
+    if not os.path.exists(p):
+        return q
+    last = None
+    for ln in open(p, errors="ignore"):
+        if "[GATE-RATIO] GATE-RATIO" in ln:
+            last = ln
+    for mm in re.finditer(r"(\d{4}Q\d):(\d+)/(\d+)", last or ""):
+        q[mm.group(1)] = (int(mm.group(2)), int(mm.group(3)))
+    return q
+
+
 def grid_plan():
-    return [(a, s) for a in GRID_ARMS for s in SEEDS]
+    """Chi cac o (arm, seed) duoc A1_CODE_PASS*.json cho phep (arm trong "cells" + jar md5 khop)."""
+    out = []
+    for a in GRID_ARMS:
+        try:
+            ok = a1_allowed(a, ARM_JAR[a])
+        except Stop:
+            ok = None
+        if ok:
+            out += [(a, s) for s in SEEDS]
+        else:
+            log.info("GRID arm %s CHUA duoc A1 cho phep (jar %s) -> bo qua", a, ARM_JAR[a])
+    return out
 
 
 def cmd_grid(max_running, go):
-    for need in ("PARITY_OK_A1.json", "A1_CODE_PASS.json"):
-        if not os.path.exists(os.path.join(STATE, need)):
-            log.info("GRID CHUA DUOC CHAY: thieu state/%s", need)
-            if go:
-                raise Stop("grid bi chan", 5)
     plan = grid_plan()
+    if not plan:
+        log.info("GRID: khong o nao duoc phep")
+        if go:
+            raise Stop("grid bi chan", 5)
+        return
     for a, s in plan:
         t = tag_of(a, s)
         mk = marker(t)
@@ -650,24 +734,41 @@ def cmd_status():
         log.info("STATUS %-20s %s", m["tag"], st)
 
 
-def cmd_jards():
-    if os.path.exists(os.path.join(STATE, "jar_ds.json")):
-        raise Stop("dataset da tao (state/jar_ds.json)", 5)
+def cmd_jards(jar="A", code=None):
+    JAR_DS = JARS[jar]["ds"]
+    stf = os.path.join(STATE, JARS[jar]["state"])
+    if os.path.exists(stf):
+        raise Stop("dataset da tao (%s)" % stf, 5)
     got = sha256f(JAR_SRC)
-    if got != JAR_SHA:
+    if jar == "A" and got != JAR_SHA:
         raise Stop("jar build %s != ghim %s" % (got, JAR_SHA))
+    if jar == "B":
+        if not code:
+            raise Stop("jards --jar B can --code <sha commit build jar>")
+        head = subprocess.check_output(["git", "-C", os.path.dirname(os.path.dirname(JAR_SRC)), "rev-parse", "--short=8",
+                                        "HEAD"], text=True).strip()
+        por = subprocess.check_output(["git", "-C", os.path.dirname(os.path.dirname(JAR_SRC)), "status", "--porcelain"],
+                                      text=True)
+        if head != code or por.strip():
+            raise Stop("worktree jar HEAD %s != %s hoac chua sach" % (head, code))
+        if got == JAR_SHA:
+            raise Stop("jar B trung jar A")
+    else:
+        code = CODE_SHA
     ks = ks_mod()
-    os.makedirs(DS_DIR, exist_ok=True)
-    shutil.copy(JAR_SRC, os.path.join(DS_DIR, "sim.jar"))
-    shutil.copy(PROF_SRC, os.path.join(DS_DIR, os.path.basename(PROF_SRC)))
-    assert md5f(os.path.join(DS_DIR, os.path.basename(PROF_SRC))) == md5f(PROF_SRC)
-    with open(os.path.join(DS_DIR, "dataset-metadata.json"), "w") as f:
+    dsd = DS_DIR if jar == "A" else DS_DIR + "b"
+    os.makedirs(dsd, exist_ok=True)
+    shutil.copy(JAR_SRC, os.path.join(dsd, "sim.jar"))
+    shutil.copy(PROF_SRC, os.path.join(dsd, os.path.basename(PROF_SRC)))
+    assert md5f(os.path.join(dsd, os.path.basename(PROF_SRC))) == md5f(PROF_SRC)
+    with open(os.path.join(dsd, "dataset-metadata.json"), "w") as f:
         json.dump({"title": JAR_DS, "id": ks.USER + "/" + JAR_DS, "licenses": [{"name": "CC0-1.0"}]}, f)
-    files = sorted(os.listdir(DS_DIR))
+    DS_DIR_USE = dsd
+    files = sorted(os.listdir(DS_DIR_USE))
     for fn in files:
         if any(x in fn.lower() for x in ("env", "key", "privateconfig", "kaggle.json", "config.properties")):
             raise Stop("file cam trong dataset: %s" % fn)
-    r = ks._api().dataset_create_new(DS_DIR, public=False, quiet=True, dir_mode="skip")
+    r = ks._api().dataset_create_new(DS_DIR_USE, public=False, quiet=True, dir_mode="skip")
     log.info("dataset %s -> %s files=%s", JAR_DS, getattr(r, "url", r), files)
     st = None
     for _ in range(60):
@@ -679,9 +780,9 @@ def cmd_jards():
         if st.lower() == "ready":
             break
         time.sleep(30)
-    with open(os.path.join(STATE, "jar_ds.json"), "w") as f:
-        json.dump(dict(ds=ks.USER + "/" + JAR_DS, private=True, jar_sha256=JAR_SHA, jar_md5=md5f(JAR_SRC),
-                       code_sha=CODE_SHA, prof_md5=md5f(PROF_SRC), files=files, status=st, ts=time.time()), f, indent=1)
+    with open(stf, "w") as f:
+        json.dump(dict(ds=ks.USER + "/" + JAR_DS, private=True, jar_sha256=got, jar_md5=md5f(JAR_SRC),
+                       code_sha=code, prof_md5=md5f(PROF_SRC), files=files, status=st, ts=time.time()), f, indent=1)
 
 
 def main(argv=None):
@@ -692,21 +793,23 @@ def main(argv=None):
     ap.add_argument("--repush", action="store_true")
     ap.add_argument("--go", action="store_true")
     ap.add_argument("--max-running", type=int, default=MAX_RUNNING)
+    ap.add_argument("--jar", default=None, choices=["A", "B"], help="jar set (mac dinh theo arm: VA=A, VB/VAB=B, OFF=A)")
+    ap.add_argument("--code", default=None, help="jards --jar B: sha commit (8 ky tu) cua jar")
     a = ap.parse_args(argv)
     os.makedirs(STATE, exist_ok=True)
     try:
         if a.cmd == "jards":
-            cmd_jards()
+            cmd_jards(a.jar or "A", a.code)
         elif a.cmd == "dry":
-            b = build(a.args[0], a.args[1], a.smoke)
+            b = build(a.args[0], a.args[1], a.smoke, jar=a.jar)
             log.info("DRY %s folder=%s datasets=%s overrides_add=%s", b["tag"], b["folder"], b["md"]["dataset_sources"],
                      ARMS[a.args[0]])
         elif a.cmd == "push":
-            push(a.args[0], a.args[1], a.smoke, a.repush)
+            push(a.args[0], a.args[1], a.smoke, a.repush, jar=a.jar)
         elif a.cmd == "fetch":
             fetch(a.args[0])
         elif a.cmd == "parity":
-            cmd_parity()
+            cmd_parity(a.jar or "A")
         elif a.cmd == "smoke":
             cmd_smoke(a.args[0])
         elif a.cmd == "grid":
