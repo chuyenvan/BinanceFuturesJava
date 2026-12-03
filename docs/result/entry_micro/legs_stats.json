@@ -1,0 +1,47 @@
+{
+ "2021H2": {
+  "legs": 4680,
+  "first": 4680,
+  "events": 987,
+  "syms": 121,
+  "big_down": 256,
+  "dca": 0
+ },
+ "2022": {
+  "legs": 4856,
+  "first": 4608,
+  "events": 1326,
+  "syms": 141,
+  "big_down": 160,
+  "dca": 248
+ },
+ "2023": {
+  "legs": 6067,
+  "first": 6063,
+  "events": 1306,
+  "syms": 212,
+  "big_down": 400,
+  "dca": 4
+ },
+ "2024H1": {
+  "legs": 3317,
+  "first": 3309,
+  "events": 713,
+  "syms": 173,
+  "big_down": 368,
+  "dca": 8
+ },
+ "_total": {
+  "legs": 18920,
+  "first": 18660,
+  "events": 4332,
+  "syms": 276,
+  "big_down": 1184,
+  "dca": 260,
+  "a1_events": 2370,
+  "shared_events": 3271,
+  "need_symday": 2440,
+  "need_symmon": 1922,
+  "margin_med": 632.6844475
+ }
+}
