@@ -1,0 +1,98 @@
+{
+ "tag": "swp1b-smk-vb-a1",
+ "arm": "VB",
+ "tech_errs": [],
+ "counts": {
+  "bat": 1,
+  "summary": null,
+  "wave_start_dev": 1309,
+  "admit_evt_dev": 0,
+  "admit_leg_log_dev": 0,
+  "block_legs_dev": 1308,
+  "block_minutes_dev": 263,
+  "lock_dev": 159,
+  "unlock_dev": 159,
+  "swallowed": 0,
+  "summary_present": true,
+  "smallwave_legs_printdone_dev": 0,
+  "smallwave_legs_printdone_any": false,
+  "gate_pass_total_var": 3490,
+  "gate_pass_total_base": 3220,
+  "gate_pass_quarter_var_vs_base": {
+   "2021Q3": [
+    381,
+    383
+   ],
+   "2021Q4": [
+    200,
+    182
+   ],
+   "2022Q1": [
+    117,
+    103
+   ],
+   "2022Q2": [
+    337,
+    261
+   ],
+   "2022Q3": [
+    62,
+    71
+   ],
+   "2022Q4": [
+    221,
+    112
+   ],
+   "2023Q1": [
+    143,
+    159
+   ],
+   "2023Q2": [
+    176,
+    179
+   ],
+   "2023Q3": [
+    104,
+    106
+   ],
+   "2023Q4": [
+    294,
+    262
+   ],
+   "2024Q1": [
+    247,
+    228
+   ],
+   "2024Q2": [
+    185,
+    176
+   ],
+   "2024Q3": [
+    128,
+    123
+   ],
+   "2024Q4": [
+    239,
+    234
+   ],
+   "2025Q1": [
+    224,
+    234
+   ],
+   "2025Q2": [
+    32,
+    36
+   ],
+   "2025Q3": [
+    74,
+    74
+   ],
+   "2025Q4": [
+    326,
+    297
+   ]
+  },
+  "swave_summary_run": "admitOn=false firstOnlyOn=true passMinutes=616 locks=221 unlocks=221 lockedPassMinutes=395 blockedPassLegs=1840 admitEvents=0 admitLegs=0 admitBookFull=0 admitZeroOther=0 blockedHeldSkips=172916 hotMinutes=12244 waves=2040 admitLegsOpened=0 admitBookFullLegs=0"
+ },
+ "ok": true
+}
