@@ -1,0 +1,15 @@
+{
+ "ds": "chuyendinh/sim-jar-swave-p1",
+ "private": true,
+ "jar_sha256": "4aa1f8ad838e49fc34c60c8eafc55dee8b08424d43efa590f8900eeec014d5f9",
+ "jar_md5": "480c9ea0c9c3c1c58ea33ec1e9cbf8b9",
+ "code_sha": "265458b6",
+ "prof_md5": "0e0caef09e47931b706c696d587a5184",
+ "files": [
+  "dataset-metadata.json",
+  "prof_r4_kg0_k16_f015_g155.properties",
+  "sim.jar"
+ ],
+ "status": "ready",
+ "ts": 1796301193.2444081
+}

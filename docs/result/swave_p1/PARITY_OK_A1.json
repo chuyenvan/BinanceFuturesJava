@@ -1,0 +1,12 @@
+{
+ "tag": "swp1-off-a1",
+ "ref": "tsx-x14-a1",
+ "md5_new": "dc62609b6d7169093c001f2ce0d198ed",
+ "md5_ref": "dc62609b6d7169093c001f2ce0d198ed",
+ "lines_new": 3532,
+ "lines_ref": 3532,
+ "n_trades_new": 3531,
+ "jar_sha256": "4aa1f8ad838e49fc34c60c8eafc55dee8b08424d43efa590f8900eeec014d5f9",
+ "code_sha": "265458b6",
+ "tech_errs": []
+}

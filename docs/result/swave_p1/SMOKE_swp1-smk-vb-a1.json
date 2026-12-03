@@ -1,0 +1,21 @@
+{
+ "tag": "swp1-smk-vb-a1",
+ "arm": "VB",
+ "tech_errs": [],
+ "counts": {
+  "bat": 1,
+  "summary": null,
+  "wave_start_dev": 1309,
+  "admit_evt_dev": 0,
+  "admit_leg_log_dev": 0,
+  "block_legs_dev": 5817,
+  "block_minutes_dev": 451,
+  "lock_dev": 34,
+  "unlock_dev": 34,
+  "swallowed": 0,
+  "summary_present": true,
+  "smallwave_legs_printdone_dev": 0,
+  "smallwave_legs_printdone_any": false
+ },
+ "ok": true
+}

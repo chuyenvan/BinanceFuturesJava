@@ -1,0 +1,21 @@
+{
+ "tag": "swp1-smk-va-a1",
+ "arm": "VA",
+ "tech_errs": [],
+ "counts": {
+  "bat": 1,
+  "summary": null,
+  "wave_start_dev": 1309,
+  "admit_evt_dev": 703,
+  "admit_leg_log_dev": 3275,
+  "block_legs_dev": 0,
+  "block_minutes_dev": 0,
+  "lock_dev": 0,
+  "unlock_dev": 0,
+  "swallowed": 0,
+  "summary_present": true,
+  "smallwave_legs_printdone_dev": 3275,
+  "smallwave_legs_printdone_any": true
+ },
+ "ok": true
+}
