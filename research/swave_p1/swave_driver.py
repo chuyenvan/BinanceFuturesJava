@@ -6,7 +6,11 @@ jar sim-jar-tsx cc0f9d11 = code a8690d46) + DUNG 3 thay doi:
   (1) CFG: tag moi, jar_ds=sim-jar-swave-p1, code_sha moi, overrides THEM khoa SIM_SW_* cua arm (OFF: khong them gi);
   (2) overlay ho5 (ho5_k2.patch + ho5_k3.fpatch, sha ghim): snapshot mapper + funding thay Aerospike Oracle 3222 (cong dong
       tu 2026-11-11) — y nhu b4_driver; dataset_sources them ho5-a3-mapper-snap, ho5-a3-funding-snap;
-  (3) dataset jar sim-jar-tsx -> sim-jar-swave-p1 (PRIVATE; sim.jar + prof_r4_kg0_k16_f015_g155.properties md5 trung ban tsx).
+  (3) dataset jar sim-jar-tsx -> sim-jar-swave-p1 (PRIVATE; sim.jar + prof_r4_kg0_k16_f015_g155.properties md5 trung ban tsx);
+  (4) X14FUND: bundle sim-x1-2021-bundle bi tao lai RUT GON 2026-11-27 (README_REDUCED: THIEU funding.bin md5 8e57d900)
+      => kernel dung lai funding.bin byte-faithful bang s3_funding.py (md5 94a0e83f, ban nhung r1-a3) tu 16 bins bundle
+      + 2 bins 2021 (dataset s3-moc-2021bins) + market.bin bundle; KIEM md5 == manifest md5_funding truoc khi chay sim
+      (kiem tren Oracle 03/12: md5 8e57d900, binsSha256 407e2aba trung manifest). manifest/market/pred GIU NGUYEN.
 Arm: OFF (khong khoa moi) | VA (SIM_SW_ADMIT=1) | VB (SIM_SW_FIRST_ONLY=1) | VAB (ca hai).
 
 Usage (cwd bat ky; export PATH=$HOME/.local/bin:$PATH):
@@ -17,7 +21,8 @@ Usage (cwd bat ky; export PATH=$HOME/.local/bin:$PATH):
   parity                     so printDone swp1-off-a1 vs tsx-x14-a1 (md5 + so dong) -> state/PARITY_OK_A1.json | PARITY_FAIL_A1.json
   smoke TAG                  kiem ky thuat smoke (chi so dem, KHONG PnL)
   grid [--max-running 3] [--go]  luoi 24 run (VA/VB/VAB x 8 seed). CAN state/PARITY_OK_A1.json + state/A1_CODE_PASS.json
-                             (MASTER ghi sau audit A1). Khong --go => chi in ke hoach.
+                             (MASTER ghi sau audit A1). Khong --go => chi in ke hoach. --go: tai o COMPLETE roi push
+                             toi da 3 kernel dang chay; goi lai (vd moi 30-45') toi khi 24/24 fetched.
   status                     bang trang thai kernel swp1
 Exit: 0 ok | 2 tham so/cau hinh | 3 parity lech | 4 het slot | 5 bi chan (guard) | 6 smoke FAIL | 7 kernel loi.
 """
@@ -70,6 +75,59 @@ OVERLAY_MARKERS = ('LOG.info("HO5 mapper snapshot OK', 'LOG.info("HO5 funding sn
                    '"-cp", HO5_FOVL + ":" + HO5_OVL + ":" + jar,', '"SYMBOL_MAPPER_SNAPSHOT": HO5_SNAP,',
                    '"FUNDING_SNAPSHOT": HO5_FSNAP,')
 OVERLAY_GONE = ("import socket as _socket\n", 'LOG.info("PREFLIGHT mapper host %s:%s TCP OK"')
+MOC21_DS = "s3-moc-2021bins"
+X14F_S3 = os.path.join(W, "x14fund", "s3_funding.py")
+X14F_S3_MD5 = "94a0e83fdcd190dfbfc2a70fb133dc98"
+X14F_WANT_MD5 = "8e57d900d5c54c744bfcaf5c9b27fc93"
+X14F_ANCHOR = "PREDWF = os.path.dirname(_cand[0])\n"
+X14F_RES_ANCHOR = 'res["ho5_funding"] = HO5_FUND\n'
+X14F_CFG_KEYS = ("x14fund_moc21_ds", "x14fund_want_md5", "x14fund_s3_md5")
+X14F_BLOCK = '''# [SWAVE_P1 X14FUND 2026-12-03] bundle RUT GON (2026-11-27) khong con funding.bin => dung lai byte-faithful bang
+#   s3_funding.py tu 16 bins bundle + 2 bins 2021 (moc21) + market.bin bundle; md5 PHAI == manifest md5_funding.
+import atexit as _x14ax
+import base64 as _x14b64
+import hashlib as _x14h
+_X14 = {}
+def _x14_clean():
+    for _p in (os.path.join(WORK, "x14_ds"), os.path.join(WORK, "x14_bins"), os.path.join(WORK, "x14_helpers")):
+        shutil.rmtree(_p, ignore_errors=True)
+_x14ax.register(_x14_clean)
+_x14src = _x14b64.b64decode(X14_S3_B64)
+if _x14h.md5(_x14src).hexdigest() != CFG["x14fund_s3_md5"]:
+    LOG.error("X14FUND_FAIL md5 s3_funding.py nhung sai")
+    sys.exit(7)
+_XH = os.path.join(WORK, "x14_helpers")
+os.makedirs(_XH, exist_ok=True)
+with open(os.path.join(_XH, "s3_funding.py"), "wb") as _f:
+    _f.write(_x14src)
+_xb = sorted(glob.glob(PREDWF + "/predict_wf_*.bin"))
+_xm = sorted(c for c in glob.glob(IN + "/**/predict_wf_2021*.bin", recursive=True) if ("/" + CFG["x14fund_moc21_ds"] + "/") in c)
+if len(_xb) != 16 or len(_xm) != 2:
+    LOG.error("X14FUND_FAIL so bins: bundle=%d (can 16) moc21=%d (can 2)", len(_xb), len(_xm))
+    sys.exit(7)
+_XB = os.path.join(WORK, "x14_bins")
+_XD = os.path.join(WORK, "x14_ds")
+os.makedirs(_XB, exist_ok=True)
+os.makedirs(_XD, exist_ok=True)
+for _p in _xb + _xm:
+    os.symlink(_p, os.path.join(_XB, os.path.basename(_p)))
+for _nm in ("market.bin", "pred.bin"):
+    os.symlink(os.path.join(DS, _nm), os.path.join(_XD, _nm))
+shutil.copy(os.path.join(DS, "manifest.txt"), os.path.join(_XD, "manifest.txt"))
+_xj = os.path.join(WORK, "x14_funding.json")
+_t0 = time.time()
+_rc = subprocess.call([sys.executable, os.path.join(_XH, "s3_funding.py"), "--bins", _XB, "--data", DS,
+                       "--out", os.path.join(_XD, "funding.bin"), "--json", _xj])
+_XF = json.load(open(_xj)) if os.path.exists(_xj) else {}
+_mman = [l.split("=", 1)[1].strip() for l in open(os.path.join(DS, "manifest.txt")) if l.startswith("md5_funding=")]
+_X14.update(rc=_rc, secs=round(time.time() - _t0, 1), md5=_XF.get("md5_funding"), manifest_md5=_mman,
+            bins_sha256=_XF.get("binsSha256"), n_bins=len(_xb) + len(_xm))
+LOG.info("X14FUND %s", json.dumps(_X14))
+if _rc != 0 or _mman != [CFG["x14fund_want_md5"]] or _XF.get("md5_funding") != CFG["x14fund_want_md5"]:
+    LOG.error("X14FUND_FAIL funding.bin khong trung manifest -> DUNG")
+    sys.exit(7)
+DS = _XD
+'''
 FETCH_WANT = ("result.json", "printDone.csv", "sim.out.gz", "sim.out", "full.log", "error.log", "prof_run.properties")
 FETCH_MAX = 300 * 1024 * 1024
 
@@ -131,6 +189,19 @@ def overlay_patch(code):
     return K3.fpatch(K2.patch(code))
 
 
+def x14fund_patch(code):
+    """Chen khoi dung lai funding.bin (X14F_BLOCK) ngay sau PREDWF; s3_funding.py nhung base64 (md5 ghim)."""
+    import base64
+    b = open(X14F_S3, "rb").read()
+    if hashlib.md5(b).hexdigest() != X14F_S3_MD5:
+        raise Stop("s3_funding.py md5 khac ghim")
+    if code.count(X14F_ANCHOR) != 1 or code.count(X14F_RES_ANCHOR) != 1:
+        raise Stop("anchor X14FUND khong duy nhat")
+    blk = "X14_S3_B64 = %r\n" % base64.b64encode(b).decode() + X14F_BLOCK
+    code = code.replace(X14F_ANCHOR, X14F_ANCHOR + blk)
+    return code.replace(X14F_RES_ANCHOR, X14F_RES_ANCHOR + 'res["x14fund"] = _X14\n')
+
+
 def tag_of(arm, seed, smoke=False):
     if arm not in ARMS:
         raise Stop("arm %r khong hop le %s" % (arm, list(ARMS)))
@@ -178,11 +249,12 @@ def build(arm, seed, smoke=False, write=True):
     ov.update(add)
     cfg["overrides"] = ov
     cfg.update(HO5_CFG)
+    cfg.update(x14fund_moc21_ds=MOC21_DS, x14fund_want_md5=X14F_WANT_MD5, x14fund_s3_md5=X14F_S3_MD5)
     line0 = "CFG = json.loads(%s)" % RX_CFG.findall(code0)[0]
     line1 = "CFG = json.loads(%s)" % repr(json.dumps(cfg))
     if code0.count(line0) != 1:
         raise Stop("dong CFG khong duy nhat")
-    code = overlay_patch(code0.replace(line0, line1))
+    code = x14fund_patch(overlay_patch(code0.replace(line0, line1)))
     ref = ks.kernel_ref(tag)
     md = dict(md0)
     md["id"] = ref
@@ -192,7 +264,7 @@ def build(arm, seed, smoke=False, write=True):
     if dss.count(old) != 1:
         raise Stop("dataset_sources nen khong co dung 1 %s" % old)
     dss[dss.index(old)] = ks.USER + "/" + JAR_DS
-    dss += [ks.USER + "/" + SNAP_DS, ks.USER + "/" + FSNAP_DS]
+    dss += [ks.USER + "/" + SNAP_DS, ks.USER + "/" + FSNAP_DS, ks.USER + "/" + MOC21_DS]
     md["dataset_sources"] = dss
     check(tag, code0, code, cfg0, cfg, md0, md, add)
     folder = os.path.join(KERN, ks.slug(tag))
@@ -211,7 +283,8 @@ def build(arm, seed, smoke=False, write=True):
 def check(tag, code0, code, cfg0, cfg, md0, md, add):
     err = []
     rest0 = {k: v for k, v in cfg0.items() if k not in ("tag", "jar_ds", "code_sha", "overrides")}
-    rest1 = {k: v for k, v in cfg.items() if k not in ("tag", "jar_ds", "code_sha", "overrides") and k not in HO5_CFG}
+    rest1 = {k: v for k, v in cfg.items() if k not in ("tag", "jar_ds", "code_sha", "overrides") and k not in HO5_CFG
+             and k not in X14F_CFG_KEYS}
     if rest0 != rest1:
         err.append("cfg ngoai tag/jar_ds/code_sha/overrides/want_* khac nen")
     if {k: v for k, v in cfg["overrides"].items() if k not in add} != cfg0["overrides"]:
@@ -224,6 +297,9 @@ def check(tag, code0, code, cfg0, cfg, md0, md, add):
     for m in OVERLAY_GONE:
         if m in code:
             err.append("con PREFLIGHT TCP 3222: %r" % m)
+    for m in ("X14FUND_FAIL funding.bin", "DS = _XD\n", 'res["x14fund"] = _X14\n'):
+        if code.count(m) != 1:
+            err.append("thieu dau X14FUND %r" % m)
     m0 = {k: v for k, v in md0.items() if k not in ("id", "title", "dataset_sources")}
     m1 = {k: v for k, v in md.items() if k not in ("id", "title", "dataset_sources")}
     if m0 != m1:
@@ -407,6 +483,9 @@ def tech_errs(dest, res):
         e.append("mapper < 800")
     if not os.path.exists(os.path.join(dest, "storage", "printDone.csv")):
         e.append("thieu printDone.csv")
+    xf = res.get("x14fund") or {}
+    if xf.get("md5") != X14F_WANT_MD5 or xf.get("rc") != 0:
+        e.append("x14fund md5/rc sai")
     return e
 
 
@@ -544,6 +623,14 @@ def cmd_grid(max_running, go):
                  ("fetched" if mk.get("ts_fetch") else ("LOI " + str(mk.get("error")) if mk.get("error") else "da push")))
     if not go:
         return
+    for a, s in plan:                                  # tai o da COMPLETE (chon loc) truoc khi push tiep
+        t = tag_of(a, s)
+        mk = marker(t)
+        if mk and not mk.get("ts_fetch") and not mk.get("error"):
+            try:
+                fetch(t)
+            except Stop as e:
+                log.warning("GRID fetch %s: %s", t, e)
     for a, s in plan:
         t = tag_of(a, s)
         if marker(t):
