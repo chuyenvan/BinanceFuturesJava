@@ -5,8 +5,12 @@
 - MTM: gvz_mtm (import TRUOC reset_rule_score.run_mtm, MTM_COSTS = legacy) — nguon close 1m: k2021 (< 2021-12) va
   res1109 kl (>= 2021-12; ~/vz_e1/raw da bi xoa — xem CHOICES_DEV [MO]). Gia sau C bi loc truoc khi vao MTM.
   missing = 0 BAT BUOC (assert). Kiem nguon: dd_year 2021/2022/2023 cua nen phai trung ~/claude_master/tsx/mtm_vision.json.
-- Calmar = CAGR / |maxDD| tren MTM phut trong [2021-07-01 00:00 UTC (dau sim), C). CAGR tu CAP0 35 000 -> equity MTM phut
-  cuoi truoc C, so nam = (C - dau sim) / 365,25 ngay. PnL nam (+07) = chenh equity MTM giua moc cuoi nam (2021 tu CAP0,
+- [ERRATA3 §3 M3] Calmar CHINH = CAGR / |maxDD MTM theo NGAY| (equity gvz_mtm tai phut cuoi moi ngay UTC, phut cuoi < C cho
+  ngay cuoi; dinh khoi dau CAP0). maxDD MTM theo PHUT chi bao phu (calmar_min), KHONG dung cho cua. CAGR tu CAP0 35 000 ->
+  equity MTM phut cuoi truoc C, so nam = (C - dau sim) / 365,25 ngay.
+- [ERRATA3 §3 M7] Truoc khi cham: tai lap nen 2024Q1, 2024Q2 (+ ret 2024H1) tung seed khop
+  docs/result/golive_quarterly/quarterly_x14_by_seed.csv (dd_q_legacy = maxDD MTM phut, dinh tu dau quy +07; ret_mtm_legacy;
+  calmar quy = CAGR quy nam ROI thuc hien / |dd_q|). Lech > dung sai => DUNG (exit 3), khong cham bien the. PnL nam (+07) = chenh equity MTM giua moc cuoi nam (2021 tu CAP0,
   2024 toi C).
 - Cua (ERRATA1 muc 4): (1) dCalmar > 0 o >= 7/8 seed VA can duoi CI90 (bootstrap 2 000 lan, seed 20261203, tren 8 hieu
   ghep cap) > 0 VA Holm 3 bien the (alpha 0,10 mot phia: 0,10/3, 0,10/2, 0,10; p = ti le trung binh bootstrap <= 0);
@@ -44,6 +48,14 @@ C_UTC = CUT_LOCAL - pd.Timedelta(hours=7)                  # 2024-06-30 17:00 UT
 C_MS = int(C_UTC.tz_localize("UTC").value // 10 ** 6)
 SIM0_UTC = pd.Timestamp("2021-07-01 00:00")                # dau sim (TIME_RUN 20210701 + 7h, JVM +07)
 YEARS = (2021, 2022, 2023, 2024)
+QUARTERS = [("2021Q3", "2021-07-01", "2021-10-01"), ("2021Q4", "2021-10-01", "2022-01-01"), ("2022Q1", "2022-01-01", "2022-04-01"),
+            ("2022Q2", "2022-04-01", "2022-07-01"), ("2022Q3", "2022-07-01", "2022-10-01"), ("2022Q4", "2022-10-01", "2023-01-01"),
+            ("2023Q1", "2023-01-01", "2023-04-01"), ("2023Q2", "2023-04-01", "2023-07-01"), ("2023Q3", "2023-07-01", "2023-10-01"),
+            ("2023Q4", "2023-10-01", "2024-01-01"), ("2024Q1", "2024-01-01", "2024-04-01"), ("2024Q2", "2024-04-01", "2024-07-01")]
+M7_REF = "/home/ubuntu/claude_master/vz_e1_wt/docs/result/golive_quarterly/quarterly_x14_by_seed.csv"
+M7_Q = ("2024Q1", "2024Q2")
+M7_TOL_PP = 1e-4          # dd, ret (diem %)
+M7_TOL_CALMAR = 1e-3
 BOOT_N, BOOT_SEED = 2000, 20261203
 ALPHA = 0.10
 NPOS_MIN = 7
@@ -82,6 +94,8 @@ DAY0 = pd.Timestamp(R.DAY0)
 YB = {y: pd.Timestamp("%d-01-01 00:00" % (y + 1)) - pd.Timedelta(hours=7) for y in YEARS}   # moc cuoi nam +07 (UTC)
 MIN_C = int((C_UTC - DAY0) // pd.Timedelta(minutes=1))
 MIN_YB = {y: int((t - DAY0) // pd.Timedelta(minutes=1)) for y, t in YB.items()}
+MIN_Q = {q: (int((pd.Timestamp(a) - pd.Timedelta(hours=7) - DAY0) // pd.Timedelta(minutes=1)),
+             int((pd.Timestamp(b) - pd.Timedelta(hours=7) - DAY0) // pd.Timedelta(minutes=1))) for q, a, b in QUARTERS}
 
 
 class DevState(MT.MTMStateD):
@@ -96,6 +110,7 @@ class DevState(MT.MTMStateD):
         self.dpeak = R.CAP0
         self.dmdd = 0.0
         self.nmin = 0
+        self.q = {}                                  # quy -> [peak tu dau quy, dd, eq cuoi]
 
     def feed(self, m_global, eq):
         super().feed(m_global, eq)
@@ -112,6 +127,16 @@ class DevState(MT.MTMStateD):
         for y, my in MIN_YB.items():
             if m[0] < my:                       # phut cuoi < moc cuoi nam y (ngay sau ghi de => gia tri cuoi cung dung)
                 self.ye[y] = float(v[int(np.searchsorted(m, my, "left")) - 1])
+        for q, (qa, qb) in MIN_Q.items():
+            k2 = (m >= qa) & (m < qb)
+            if not k2.any():
+                continue
+            w = v[k2]
+            st = self.q.setdefault(q, [float(w[0]), 0.0, None])
+            rq = np.maximum.accumulate(np.concatenate(([st[0]], w)))[1:]
+            st[1] = min(st[1], float((w / rq - 1.0).min() * 100.0))
+            st[0] = float(rq[-1])
+            st[2] = float(w[-1])
         self.last = float(v[-1])
         d = float(v[-1])
         self.dpeak = max(self.dpeak, d)
@@ -126,8 +151,11 @@ class DevState(MT.MTMStateD):
             e = self.last if y == 2024 else self.ye.get(y)
             yp[str(y)] = None if e is None else e - prev
             prev = e if e is not None else prev
-        return dict(eq_end=self.last, cagr=cagr, maxdd=self.mdd, calmar=(cagr / abs(self.mdd) if self.mdd < 0 else
-                    float("inf")), maxdd_daily=self.dmdd, year_pnl=yp, n_min=self.nmin)
+        inf = float("inf")
+        return dict(eq_end=self.last, cagr=cagr,
+                    maxdd=self.dmdd, calmar=(cagr / abs(self.dmdd) if self.dmdd < 0 else inf),          # CHINH: theo ngay
+                    maxdd_min=self.mdd, calmar_min=(cagr / abs(self.mdd) if self.mdd < 0 else inf),     # phu: theo phut
+                    year_pnl=yp, n_min=self.nmin, quarters={q: dict(dd=v[1], eq_end=v[2]) for q, v in self.q.items()})
 
 
 _res_prev = R._mtm_result
@@ -187,6 +215,57 @@ def extras(tag, d):
                 u_mean=(float(np.mean(u)) if u else None), u_max=(float(np.max(u)) if u else None)), keys
 
 
+def q_realized(d):
+    """ROI quy thuc hien (+07, theo gio DONG) nhu GOLIVE_QUARTERLY: sum pnl dong trong quy / (CAP0 + sum pnl dong truoc quy)."""
+    out = {}
+    for q, a, b in QUARTERS:
+        a, b = pd.Timestamp(a), pd.Timestamp(b)
+        bal0 = R.CAP0 + float(d.loc[d["te"] < a, "pnl"].sum())
+        pnl = float(d.loc[(d["te"] >= a) & (d["te"] < b), "pnl"].sum())
+        out[q] = dict(bal0=bal0, pnl=pnl, roi=pnl / bal0 * 100.0)
+    return out
+
+
+def m7_check(base_tags, out):
+    """ERRATA3 M7: nen 2024Q1/Q2 (dd_q, ret_mtm, calmar quy) + ret 2024H1 khop quarterly_x14_by_seed.csv tung seed."""
+    import csv
+    ref = {(r["seed"], r["period"]): r for r in csv.DictReader(open(M7_REF)) if r["phase"] == "DEV"}
+    rows, worst = {}, 0.0
+    ok = True
+    for s, t in base_tags.items():
+        dv, qr = out[t]["mtm"]["dev"], out[t]["q_realized"]
+        qs = dv["quarters"]
+        r = {}
+        prev = qs["2023Q4"]["eq_end"]
+        h1 = 1.0
+        for q in M7_Q:
+            rr = ref.get((s.upper(), q))
+            if rr is None:
+                ok = False
+                r[q] = "thieu tham chieu"
+                continue
+            ret = (qs[q]["eq_end"] / prev - 1.0) * 100.0
+            prev = qs[q]["eq_end"]
+            h1 *= 1.0 + ret / 100.0
+            cagr_ann = ((1.0 + qr[q]["roi"] / 100.0) ** 4 - 1.0) * 100.0
+            cal = cagr_ann / abs(qs[q]["dd"]) if qs[q]["dd"] < 0 else float("inf")
+            dd_d = abs(qs[q]["dd"] - float(rr["dd_q_legacy"]))
+            rt_d = abs(ret - float(rr["ret_mtm_legacy"]))
+            ca_d = abs(cal - float(rr["calmar"]))
+            r[q] = dict(dd=qs[q]["dd"], dd_ref=float(rr["dd_q_legacy"]), ret=ret, ret_ref=float(rr["ret_mtm_legacy"]),
+                        calmar=cal, calmar_ref=float(rr["calmar"]), d_dd=dd_d, d_ret=rt_d, d_calmar=ca_d)
+            worst = max(worst, dd_d, rt_d)
+            if dd_d > M7_TOL_PP or rt_d > M7_TOL_PP or ca_d > M7_TOL_CALMAR:
+                ok = False
+        h1_ref = (1 + float(ref[(s.upper(), "2024Q1")]["ret_mtm_legacy"]) / 100) * \
+                 (1 + float(ref[(s.upper(), "2024Q2")]["ret_mtm_legacy"]) / 100) - 1
+        r["2024H1_ret"] = dict(ret=(h1 - 1) * 100, ret_ref=h1_ref * 100, d=abs((h1 - 1) - h1_ref) * 100)
+        if r["2024H1_ret"]["d"] > M7_TOL_PP:
+            ok = False
+        rows[s] = r
+    return dict(ok=ok, worst_abs_pp=worst, tol_pp=M7_TOL_PP, tol_calmar=M7_TOL_CALMAR, rows=rows)
+
+
 def score_tags(tags, workers):
     cache_p = os.path.join(W, "state", "score_mtm_cache.json")
     cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
@@ -197,7 +276,8 @@ def score_tags(tags, workers):
         d = legs_dev(t)
         ex, keys[t] = extras(t, d)
         out[t] = dict(md5=md5, **ex)
-        ck = "%s|%s|cut%s" % (t, md5, CUT_LOCAL.strftime("%Y%m%d"))
+        out[t]["q_realized"] = q_realized(d)
+        ck = "v2|%s|%s|cut%s" % (t, md5, CUT_LOCAL.strftime("%Y%m%d"))
         if ck in cache:
             out[t]["mtm"] = cache[ck]
         else:
@@ -248,6 +328,7 @@ def evaluate(base_tags, var_tags, out, keys):
             b, x = out[base_tags[s]]["mtm"]["dev"], out[tags[s]]["mtm"]["dev"]
             kb, kx = keys[base_tags[s]], keys[tags[s]]
             rows[s] = dict(d_calmar=x["calmar"] - b["calmar"], d_dd=x["maxdd"] - b["maxdd"],
+                           d_calmar_min=x["calmar_min"] - b["calmar_min"], d_dd_min=x["maxdd_min"] - b["maxdd_min"],
                            d_pnl={y: (None if x["year_pnl"][y] is None or b["year_pnl"][y] is None
                                       else x["year_pnl"][y] - b["year_pnl"][y]) for y in b["year_pnl"]},
                            base_pnl=b["year_pnl"], base_legs_lost=len(kb - kx), base_legs_added=len(kx - kb),
@@ -309,15 +390,22 @@ def main():
     tags = list(base_tags.values()) + [t for d in var_tags.values() for t in d.values()]
     out, keys = score_tags(tags, a.workers)
     ref = ref_check(base_tags, out)
+    m7 = m7_check(base_tags, out)
+    log.info("M7 tai lap nen 2024H1: %s (worst |d| %.2e pp)", "DAT" if m7["ok"] else "KHONG DAT", m7["worst_abs_pp"])
+    if not m7["ok"]:
+        os.makedirs(outdir, exist_ok=True)
+        json.dump(dict(m7=m7, ref_check=ref), open(os.path.join(outdir, "SCORE_P1_M7_FAIL.json"), "w"), indent=1, default=float)
+        log.error("M7 KHONG DAT -> DUNG, khong cham (bao MASTER)")
+        return 3
     res, pick = evaluate(base_tags, var_tags, out, keys)
     os.makedirs(outdir, exist_ok=True)
     js = dict(prereg="PREREG_SMALL_WAVE_1203_ERRATA2 muc 4 + ERRATA1 muc 4 @ d751142a", selftest=a.selftest,
-              cut_local=str(CUT_LOCAL), base=base_tags, var=var_tags, ref_check=ref, result=res, pick=pick,
+              cut_local=str(CUT_LOCAL), base=base_tags, var=var_tags, ref_check=ref, m7=m7, result=res, pick=pick,
               runs={t: {k: v for k, v in o.items() if k != "mtm"} for t, o in out.items()})
     json.dump(js, open(os.path.join(outdir, "SCORE_P1.json"), "w"), indent=1, default=float)
     if a.selftest:
         bad = [(v, s) for v in res for s, r in res[v]["rows"].items()
-               if r["d_calmar"] != 0 or r["d_dd"] != 0 or any(x not in (0, 0.0) for x in r["d_pnl"].values())
+               if r["d_calmar"] != 0 or r["d_dd"] != 0 or r["d_calmar_min"] != 0 or r["d_dd_min"] != 0 or any(x not in (0, 0.0) for x in r["d_pnl"].values())
                or r["base_legs_lost"] or r["base_legs_added"]]
         log.info("SELFTEST delta=0: %s (sai %d) | ref_check=%s", "DAT" if not bad else "KHONG DAT", len(bad),
                  json.dumps(ref))
