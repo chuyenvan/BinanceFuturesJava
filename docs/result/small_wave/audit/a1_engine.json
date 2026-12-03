@@ -1,0 +1,42 @@
+{
+ "n_jobs": 6034,
+ "ok_by_var": {
+  "F": {
+   "sum": 4181,
+   "size": 4266
+  },
+  "P03X": {
+   "sum": 28,
+   "size": 28
+  },
+  "R": {
+   "sum": 1419,
+   "size": 1432
+  },
+  "TSTAR_NEW": {
+   "sum": 7,
+   "size": 8
+  },
+  "TSTAR_VAL": {
+   "sum": 300,
+   "size": 300
+  }
+ },
+ "why_fail": {
+  "F": {
+   "no_data": 85
+  },
+  "R": {
+   "no_data": 13
+  },
+  "TSTAR_NEW": {
+   "no_data": 1
+  }
+ },
+ "val_vs_claw": {
+  "n": 300,
+  "max_abs": 0.0,
+  "frac_le_1e6": 1.0
+ },
+ "no_funding_legs": 58
+}

@@ -1,0 +1,345 @@
+{
+ "phase": "SMALL_WAVE SW0",
+ "date": "2026-12-03",
+ "timezone": "Asia/Saigon (+07)",
+ "cut_utc_ms": 1719792000000,
+ "entry_cut_ms": 1718557140000,
+ "V1": {
+  "status": "TRUOT",
+  "n_ok": 0,
+  "n": 8,
+  "note": "tai lap y het WG0: lech pass chi o 2021Q4-2022Q3 (cua so 90d warm-up); xem WG0_REPORT muc 3-4. Khong doi dinh nghia.",
+  "by_seed": {
+   "A1": {
+    "pass_off": 2203,
+    "pass_sim": 2222,
+    "seen_off": 34292912,
+    "seen_sim": 34268189,
+    "max_abs_dev_pass": 0.13592233009708737,
+    "max_abs_dev_seen": 0.0036707852076492786,
+    "ok": false
+   },
+   "S7": {
+    "pass_off": 2191,
+    "pass_sim": 2231,
+    "seen_off": 34204758,
+    "seen_sim": 34180075,
+    "max_abs_dev_pass": 0.35365853658536583,
+    "max_abs_dev_seen": 0.0036920903343929533,
+    "ok": false
+   },
+   "S13": {
+    "pass_off": 2235,
+    "pass_sim": 2248,
+    "seen_off": 34256198,
+    "seen_sim": 34231588,
+    "max_abs_dev_pass": 0.18,
+    "max_abs_dev_seen": 0.0036991831752887054,
+    "ok": false
+   },
+   "S21": {
+    "pass_off": 2224,
+    "pass_sim": 2228,
+    "seen_off": 34246876,
+    "seen_sim": 34223103,
+    "max_abs_dev_pass": 0.08064516129032258,
+    "max_abs_dev_seen": 0.0036527736478319745,
+    "ok": false
+   },
+   "S99": {
+    "pass_off": 2281,
+    "pass_sim": 2277,
+    "seen_off": 34246169,
+    "seen_sim": 34221511,
+    "max_abs_dev_pass": 0.07894736842105263,
+    "max_abs_dev_seen": 0.0036953427282480165,
+    "ok": false
+   },
+   "S123": {
+    "pass_off": 2182,
+    "pass_sim": 2196,
+    "seen_off": 34265532,
+    "seen_sim": 34240953,
+    "max_abs_dev_pass": 0.11,
+    "max_abs_dev_seen": 0.0036743349478844693,
+    "ok": false
+   },
+   "S777": {
+    "pass_off": 2131,
+    "pass_sim": 2131,
+    "seen_off": 34464876,
+    "seen_sim": 34440086,
+    "max_abs_dev_pass": 0.1782178217821782,
+    "max_abs_dev_seen": 0.0036581577453322334,
+    "ok": false
+   },
+   "S2024": {
+    "pass_off": 2214,
+    "pass_sim": 2232,
+    "seen_off": 34259502,
+    "seen_sim": 34234938,
+    "max_abs_dev_pass": 0.13131313131313133,
+    "max_abs_dev_seen": 0.0036733398708863165,
+    "ok": false
+   }
+  }
+ },
+ "V2": {
+  "status": "DAT",
+  "n_sample": 200,
+  "n_engine_ok": 200,
+  "n_fail": 0,
+  "fail_why": {},
+  "pct_roi_le_1e_4": 1.0,
+  "n_roi_pass": 200,
+  "max_abs_diff": 9.404000744783758e-09,
+  "med_abs_diff": 1.0871614962437715e-09,
+  "status_match": 1.0,
+  "minute_match": 1.0,
+  "price_match": 1.0,
+  "V2": true
+ },
+ "V3": {
+  "status": "DAT",
+  "n_min": 200000,
+  "n_coin": 80,
+  "t_c": 1647916800000,
+  "d15_maxdiff_before_tc": 0.0,
+  "q_maxdiff_before_tc": 0.0,
+  "hot_flags_same_before_tc": true,
+  "n_hours_checked": 2499,
+  "V3": true
+ },
+ "V4": {
+  "status": "MO_TA",
+  "n": 10,
+  "new_listing": 2,
+  "jump1m_gt50": 0,
+  "delist_suspect": 3
+ },
+ "waves": {
+  "n_waves": 1083,
+  "bac": {
+   "Q1": 215,
+   "Q2": 215,
+   "Q3": 218,
+   "Q4": 218,
+   "Q5": 217
+  },
+  "period": {
+   "2021H2": 9,
+   "2022": 405,
+   "2023": 428,
+   "2024H1": 241
+  },
+  "depth_quintiles": [
+   -0.028002560138702393,
+   -0.02220052480697632,
+   -0.018388867378234863,
+   -0.015389084815979002
+  ],
+  "n_wg": 108,
+  "n_overlap": 1002
+ },
+ "targets": {
+  "p02": {
+   "waves": 870,
+   "legs": 4291,
+   "uniq_sym": 272,
+   "uniq_sym_month": 1333,
+   "uniq_sym_day": 2962,
+   "est_obs_22d": 135938880
+  },
+  "p03": {
+   "waves": 177,
+   "legs": 710,
+   "uniq_sym": 197,
+   "uniq_sym_month": 403,
+   "uniq_sym_day": 494,
+   "est_obs_22d": 22492800
+  }
+ },
+ "P01": {
+  "n_waves": 1083,
+  "zero_pass": 906,
+  "zero_frac": 0.8365650969529086,
+  "zero_frac_Q2_Q4": 0.8986175115207373,
+  "zero_by_bac": {
+   "Q1": 206,
+   "Q2": 202,
+   "Q3": 196,
+   "Q4": 187,
+   "Q5": 115
+  },
+  "n_by_bac": {
+   "Q1": 215,
+   "Q2": 215,
+   "Q3": 218,
+   "Q4": 218,
+   "Q5": 217
+  },
+  "diag0": {
+   "n": 906,
+   "max_rq_p50": 0.4281309247016907,
+   "max_rq_p90": 0.707666552066803,
+   "full_frac_mean": 0.0,
+   "held_mean_mean": 3.729210663969685,
+   "held_max_max": 24,
+   "prev_q5_p50": 3774.0,
+   "q_ratio_p50": 1.0
+  },
+  "diag0_by_seed": {
+   "A1": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.758247899395478,
+    "n_cand_mean": 20.241752100604522,
+    "n_win": 899
+   },
+   "S7": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.938896295048118,
+    "n_cand_mean": 20.061103704951883,
+    "n_win": 899
+   },
+   "S13": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.714696578002549,
+    "n_cand_mean": 20.285303421997455,
+    "n_win": 899
+   },
+   "S21": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.8640151331082357,
+    "n_cand_mean": 20.13598486689176,
+    "n_win": 899
+   },
+   "S99": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.7455485717633303,
+    "n_cand_mean": 20.25445142823667,
+    "n_win": 899
+   },
+   "S123": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.81951683694142,
+    "n_cand_mean": 20.18048316305858,
+    "n_win": 899
+   },
+   "S777": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.4640230100964766,
+    "n_cand_mean": 20.53597698990352,
+    "n_win": 899
+   },
+   "S2024": {
+    "full_frac_mean": 0.0,
+    "held_mean": 3.793185515835202,
+    "n_cand_mean": 20.2068144841648,
+    "n_win": 899
+   }
+  }
+ },
+ "P02": {
+  "waves": 870,
+  "mean_roi": 0.015943917540023674,
+  "ci90": [
+   0.011674728716229276,
+   0.020199829976129863
+  ],
+  "p_gt0": 1.0,
+  "legs": 4291,
+  "status": {
+   "STOP_MARKET_DONE": 3352,
+   "STOP_LOSS_DONE": 922,
+   "OPEN_AT_WINDOW_END": 17
+  }
+ },
+ "P03": {
+  "waves": 177,
+  "mean_roi": 0.029494348827836962,
+  "ci90": [
+   0.019842206350809678,
+   0.03816045675745077
+  ],
+  "p_gt0": 1.0,
+  "legs": 710,
+  "status": {
+   "STOP_MARKET_DONE": 604,
+   "STOP_LOSS_DONE": 106
+  }
+ },
+ "per_period": {
+  "2021H2": {
+   "n": 9,
+   "mean": 0.021807769260995976
+  },
+  "2022": {
+   "n": 288,
+   "mean": -0.002280938606376726
+  },
+  "2023": {
+   "n": 373,
+   "mean": 0.024149105674768172
+  },
+  "2024H1": {
+   "n": 200,
+   "mean": 0.02662116119209801
+  }
+ },
+ "P04": {
+  "1": {
+   "n": 1214,
+   "n_days": 77,
+   "mean": 0.043644828228163186,
+   "ci": [
+    0.03412103858615954,
+    0.05157964789493516
+   ]
+  },
+  "2-5": {
+   "n": 643,
+   "n_days": 44,
+   "mean": 0.0027145323318487286,
+   "ci": [
+    -0.031159890283640242,
+    0.03388107979464548
+   ]
+  },
+  "6+": {
+   "n": 80,
+   "n_days": 9,
+   "mean": 0.035137790110349065,
+   "ci": [
+    0.007749933541383508,
+    0.05298081822941956
+   ]
+  }
+ },
+ "P03_ledger_replay": {
+  "n": 296,
+  "med_abs": 1.1919950443362026e-09,
+  "mean_abs": 6.593478271156467e-05,
+  "max_abs": 0.012420933628022324,
+  "pct_le_1e_4": 0.9932432432432432,
+  "status_match": 1.0
+ },
+ "signatures": {
+  "S_a": true,
+  "S_b": true,
+  "S_c": true,
+  "S_d": true,
+  "S_b_detail": {
+   "ratio": 0.5405753364175208,
+   "cond1": true,
+   "cond2": true
+  }
+ },
+ "verdict": "P1_GO",
+ "notes": [
+  "V1 TRUOT theo chuan WG0 1%/quy (0/8) nhung tai lap dung tung so cua WG0; day la han che cua so 90 ngay dau, khong phai loi moi.",
+  "P0.2 t* = max r/q_t trong dot la lua chon EX-POST trong noi bo dot (dung prereg muc 3), khong phai quy tac vao lenh causal; P1 phai dung bien the causal (nguong phi*q_t).",
+  "17 chan P0.2 OPEN_AT_WINDOW_END tai CUT (dot 12-14/06/2024, ext_days 19/06-10/07) duoc MTM tai close cuoi; giu lai (bao thu), bo ra thi TB P0.2 = 1,68%.",
+  "S-b chi hon nguong 0,5 mot chut (0,541); bootstrap ty le >=0,5 chi ~62%. S-c dung 3/4 (2022 am nhe); 2021H2 chi 9 dot.",
+  "V2 200/200 khop <=1e-4 (max 9,4e-9), status/minute/price 100%."
+ ]
+}

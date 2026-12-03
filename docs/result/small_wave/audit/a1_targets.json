@@ -1,0 +1,219 @@
+{
+ "pd_rows_no_sid": 0,
+ "symbolPred_eq_SP": {
+  "n": 2222,
+  "match": 2222
+ },
+ "n_by_var": {
+  "F": {
+   "waves": 865,
+   "legs": 4266
+  },
+  "P03X": {
+   "waves": 6,
+   "legs": 28
+  },
+  "R": {
+   "waves": 294,
+   "legs": 1432
+  },
+  "TSTAR": {
+   "waves": 865,
+   "legs": 4266
+  }
+ },
+ "R_waves_never_ge_05": 599,
+ "tstar_vs_claw": {
+  "mine": 4266,
+  "claw": 4291,
+  "common": 4258
+ },
+ "t_lag_min_tstar_minus_F_quantiles": {
+  "0.25": 0.0,
+  "0.5": 0.0,
+  "0.75": 3.0,
+  "0.9": 8.0
+ },
+ "frac_tstar_eq_F": 0.5040183696900115,
+ "frac_tstar_eq_R": 0.1756601607347876,
+ "need_missing_sym_months": {
+  "2021-12": [
+   "IOTA"
+  ],
+  "2022-01": [
+   "COTI",
+   "HNT",
+   "IOTA",
+   "SAND",
+   "UNFI"
+  ],
+  "2022-02": [
+   "ATA",
+   "CELO",
+   "DENT",
+   "FLM",
+   "HNT",
+   "ICX",
+   "ONT",
+   "QTUM",
+   "SAND",
+   "SFP",
+   "VET",
+   "XTZ"
+  ],
+  "2022-03": [
+   "ATA",
+   "CELO",
+   "DENT",
+   "ENS",
+   "FLM",
+   "HNT",
+   "ONT",
+   "SFP",
+   "XTZ"
+  ],
+  "2022-04": [
+   "LIT",
+   "SFP",
+   "THETA"
+  ],
+  "2022-05": [
+   "ATOM",
+   "DGB",
+   "KSM"
+  ],
+  "2022-06": [
+   "ATOM",
+   "BTS",
+   "DGB",
+   "LPT",
+   "ZIL"
+  ],
+  "2022-07": [
+   "ZIL"
+  ],
+  "2022-08": [
+   "DENT",
+   "GALA",
+   "MKR"
+  ],
+  "2022-09": [
+   "DENT",
+   "FLOW",
+   "GALA"
+  ],
+  "2022-10": [
+   "AXS",
+   "IMX",
+   "RAY"
+  ],
+  "2022-11": [
+   "1000LUNC",
+   "FLM",
+   "GMT",
+   "THETA"
+  ],
+  "2022-12": [
+   "ALPHA",
+   "FLM",
+   "THETA"
+  ],
+  "2023-01": [
+   "ALPHA",
+   "SAND",
+   "UNFI"
+  ],
+  "2023-02": [
+   "ACH",
+   "ALPHA",
+   "FLM",
+   "UNFI"
+  ],
+  "2023-03": [
+   "ALPHA",
+   "ANT",
+   "C98",
+   "FLM",
+   "PHB",
+   "WOO"
+  ],
+  "2023-04": [
+   "ANT",
+   "C98",
+   "FET",
+   "PHB"
+  ],
+  "2023-05": [
+   "JOE"
+  ],
+  "2023-06": [
+   "FIL",
+   "LEVER",
+   "TRB"
+  ],
+  "2023-07": [
+   "BAND",
+   "DAR",
+   "FIL",
+   "HBAR",
+   "LEVER",
+   "NEO",
+   "NKN",
+   "RDNT",
+   "TRB"
+  ],
+  "2023-08": [
+   "BAND",
+   "HBAR",
+   "NEO",
+   "NKN",
+   "RDNT"
+  ],
+  "2023-09": [
+   "CHR",
+   "HBAR"
+  ],
+  "2023-10": [
+   "CHR"
+  ],
+  "2023-11": [
+   "ARPA",
+   "GMT",
+   "ILV"
+  ],
+  "2023-12": [
+   "ILV"
+  ],
+  "2024-02": [
+   "ETHW",
+   "IMX",
+   "MOVR",
+   "SKL",
+   "SUPER"
+  ],
+  "2024-03": [
+   "BSV",
+   "LEVER"
+  ],
+  "2024-04": [
+   "DODOX",
+   "PIXEL"
+  ],
+  "2024-05": [
+   "ARK",
+   "ETHFI",
+   "TOKEN"
+  ],
+  "2024-06": [
+   "1000RATS",
+   "ARK",
+   "ETHFI",
+   "LEVER",
+   "PENDLE",
+   "POLYX",
+   "TNSR",
+   "WIF"
+  ]
+ },
+ "need_missing_count": 117
+}
