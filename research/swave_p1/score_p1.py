@@ -78,13 +78,37 @@ def kp(ym):
 _orig_mc = MT.month_close
 
 
+FILL = os.path.join(W, "state", "fill_kl.parquet")
+_FILL = []
+
+
+def _fill_month(ym):
+    """[cham P1 04/12] res1109 kl THIEU TRON NGAY cho 14 sym-day (02/2022: IMX, MASK, PEOPLE, UNFI; 04/2022: LUNA, SKL, ZIL)
+    ma chan VA/VAB can (nen + VB khong cham) -> MTM missing 12-14. Bu bang Vision DAILY klines 1m (sha256 OK; monthly Vision
+    cung thieu cac ngay nay); ngay doi chung trung close 3/3. Chi bu sym-day vang mat hoan toan => nen/VB khong doi."""
+    if not _FILL:
+        _FILL.append(pd.read_parquet(FILL) if os.path.exists(FILL) else pd.DataFrame(columns=["ts", "sym", "close"]))
+    f = _FILL[0]
+    a = pd.Timestamp(ym + "-01")
+    lo, hi = int(a.value // 10 ** 6), int((a + pd.offsets.MonthBegin(1)).value // 10 ** 6)
+    return f[(f["ts"] >= lo) & (f["ts"] < hi) & (f["ts"] < C_MS)]
+
+
 def month_close_cut(ym):
-    """close 1m cua thang, CHI ts < C (khong de gia VALIDATION vao MTM, ke ca qua ffill/bfill)."""
+    """close 1m cua thang, CHI ts < C (khong de gia VALIDATION vao MTM, ke ca qua ffill/bfill) + bu sym-day thieu (FILL)."""
     d = _orig_mc(ym)
     out = {}
     for s, (ts, cl) in d.items():
         k = ts < C_MS
         out[s] = (ts[k], cl[k])
+    for s, g in _fill_month(ym).groupby("sym"):
+        fts = g["ts"].to_numpy(np.int64)
+        fcl = g["close"].to_numpy(np.float32)
+        ts, cl = out.get(s, (np.zeros(0, np.int64), np.zeros(0, np.float32)))
+        assert not np.isin(fts, ts).any(), "FILL trung ts co san %s %s" % (s, ym)
+        ts2 = np.concatenate([ts, fts])
+        o = np.argsort(ts2, kind="mergesort")
+        out[s] = (ts2[o], np.concatenate([cl, fcl])[o])
     return out
 
 
@@ -277,7 +301,7 @@ def score_tags(tags, workers):
         ex, keys[t] = extras(t, d)
         out[t] = dict(md5=md5, **ex)
         out[t]["q_realized"] = q_realized(d)
-        ck = "v2|%s|%s|cut%s" % (t, md5, CUT_LOCAL.strftime("%Y%m%d"))
+        ck = "v3|%s|%s|cut%s" % (t, md5, CUT_LOCAL.strftime("%Y%m%d"))
         if ck in cache:
             out[t]["mtm"] = cache[ck]
         else:
@@ -400,7 +424,8 @@ def main():
     res, pick = evaluate(base_tags, var_tags, out, keys)
     os.makedirs(outdir, exist_ok=True)
     js = dict(prereg="PREREG_SMALL_WAVE_1203_ERRATA2 muc 4 + ERRATA1 muc 4 @ d751142a", selftest=a.selftest,
-              cut_local=str(CUT_LOCAL), base=base_tags, var=var_tags, ref_check=ref, m7=m7, result=res, pick=pick,
+              cut_local=str(CUT_LOCAL), fill=(json.load(open(FILL[:-8] + ".json")) if os.path.exists(FILL[:-8] + ".json") else None),
+              base=base_tags, var=var_tags, ref_check=ref, m7=m7, result=res, pick=pick,
               runs={t: {k: v for k, v in o.items() if k != "mtm"} for t, o in out.items()})
     json.dump(js, open(os.path.join(outdir, "SCORE_P1.json"), "w"), indent=1, default=float)
     if a.selftest:
