@@ -109,6 +109,44 @@ def _work_vision(days):
     return res
 
 
+# ------------------------------------------------------------------ MTM_FIX_1206 (loi chan ket thuc DUNG 00:00 UTC)
+# _work_vision (GIU NGUYEN de tai lap ket qua lich su) loc sub bang m1 > base, con reset_rule_score.run_mtm chi dua vao
+# prefix cac chan co te_day < D => chan co te DUNG 00:00 UTC ngay D (m1 == base) bi loai khoi equity CA NGAY D (realized
+# chi quay lai tu D+1). Phat hien boi A1 WAVE_TAPER (99dbb90a, research/wave_taper/a1/a1_bugemu.py).
+# _work_vision_v2 = _work_vision + cong realized (pnl, notional) cua chan m1 == base vao phut 0 cua ngay D, tuc
+# equity(m) = CAP0 + sum pnl(te <= m) + sum q*(close(m) - entry) cho chan start <= m < te (dinh nghia A1).
+# Ngay khong co chan nhu vay: ket qua BIT-IDENTICAL voi _work_vision. Bat bang use_fix_midnight() (mac dinh van la v1).
+def _work_vision_v2(days):
+    res = _work_vision(days)
+    for day in days:
+        if day not in R._G["need_days"]:
+            continue
+        base = int((pd.Timestamp(day) - pd.Timestamp(R.DAY0)) // pd.Timedelta(days=1)) * 1440
+        per = res[day]
+        for tag, d in R._G["legs"].items():
+            z = d[d["m1"].to_numpy() == base]
+            if not len(z):
+                continue
+            p0, n0 = np.float32(0.0), np.float32(0.0)
+            for pnl, mg in zip(z["pnl"], z["notional"]):
+                p0 += np.float32(pnl)
+                n0 += np.float32(mg)
+            if tag in per:
+                u, sp, sm, nmiss = per[tag]
+            else:
+                u, sp, sm, nmiss = (np.zeros(1440, np.float32), np.zeros(1440, np.float32),
+                                    np.zeros(1440, np.float32), 0)
+            per[tag] = (u, (sp + p0).astype(np.float32), (sm + n0).astype(np.float32), nmiss)
+    return res
+
+
+def use_fix_midnight(on=True):
+    """Chon thuoc MTM: on=True -> _work_vision_v2 (da sua 00:00 UTC); on=False -> _work_vision (lich su)."""
+    R._work = _work_vision_v2 if on else _work_vision
+    log.info("gvz_mtm: R._work = %s", R._work.__name__)
+    return R._work
+
+
 R.MTMState = MTMStateD
 R._mtm_result = _res_d
 R._work = _work_vision
