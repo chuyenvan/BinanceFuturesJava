@@ -416,7 +416,12 @@ def push(arm, seed, smoke=False, repush=False):
     if free <= 0:
         raise Stop("FREE=0", 4)
     r = ks._api().kernels_push(b["folder"])
-    log.info("PUSHED %s -> %s", b["ref"], getattr(r, "url", r))
+    perr, purl = getattr(r, "error", None), getattr(r, "url", None)
+    if perr or not purl:
+        # [FIX_0612] Kaggle tra push nhung KHONG tao run (url rong / error) -> KHONG ghi marker, vong sau push lai
+        log.warning("PUSH_FAIL %s url=%r error=%r", b["ref"], purl, perr)
+        raise Stop("push %s that bai (url rong/error) - khong ghi marker" % b["ref"], 4)
+    log.info("PUSHED %s -> %s", b["ref"], purl)
     j = dict(tag=b["tag"], ref=b["ref"], arm=arm, seed=seed, smoke=smoke, ts_push=time.time(),
              overrides_add=ARMS[arm], jar_sha256=b["ji"]["sha"], jar_md5=b["ji"]["md5"],
              code_sha=b["ji"]["code"])
@@ -793,8 +798,8 @@ def cmd_grid(max_running, go):
         if mk and not mk.get("ts_fetch") and not mk.get("error"):
             try:
                 fetch(t)
-            except Stop as e:
-                log.warning("GRID fetch %s: %s", t, e)
+            except Exception as e:  # noqa: BLE001  [FIX_0612] loi API (vd 404 No runs) khong duoc chan ca luoi
+                log.warning("GRID fetch %s: %s", t, str(e).splitlines()[0][:200] if str(e) else repr(e))
     for a, s in plan:
         t = tag_of(a, s)
         if marker(t):
