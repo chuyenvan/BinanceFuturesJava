@@ -1,0 +1,125 @@
+{
+ "dev_bars": {
+  "n": 8131,
+  "n_ge_C": 0,
+  "max_lt_C": true,
+  "max_margin_min": 18195,
+  "src": {
+   "vision_monthly": 8131
+  },
+  "n_sym": 280,
+  "cols": [
+   "open_time",
+   "open",
+   "high",
+   "low",
+   "close",
+   "volume",
+   "quote_volume",
+   "sym",
+   "src"
+  ]
+ },
+ "same_source_a1": {
+  "k2021:open": [
+   1669,
+   1669
+  ],
+  "k2021:high": [
+   1669,
+   1669
+  ],
+  "k2021:low": [
+   1669,
+   1669
+  ],
+  "k2021:close": [
+   1669,
+   1669
+  ],
+  "k2021:quote_volume": [
+   1669,
+   1669
+  ],
+  "k2021:unmatched_rows": [
+   0,
+   1669
+  ],
+  "res1109:close": [
+   6462,
+   6462
+  ],
+  "res1109:unmatched_rows": [
+   0,
+   6462
+  ]
+ },
+ "fill_bars": {
+  "n": 62,
+  "cid_unique": true,
+  "cid_eq_fills": true,
+  "cols": [
+   "cid",
+   "open",
+   "high",
+   "low",
+   "close",
+   "quote_volume",
+   "src"
+  ],
+  "src": {
+   "vision_daily_local": 62
+  }
+ },
+ "log_date_hits_ge_2024_07": {
+  "fetch_dev.log": 0,
+  "fetch_fill.log": 0,
+  "run1.log": 0,
+  "fetch_info.json": 0
+ },
+ "w3_files": {
+  "dev_bars.parquet": 418762,
+  "fetch_dev.log": 1818,
+  "fetch_fill.log": 109,
+  "fetch_info.json": 685,
+  "fill_bars.parquet": 7831,
+  "run1.log": 4235
+ },
+ "tmp_author_files": {
+  "PREREG_SLIP_MODEL_1206.md": 8780,
+  "c1.sh": 435,
+  "c2.sh": 958,
+  "commit_msg_prereg.txt": 338,
+  "commit_msg_res.txt": 385,
+  "e1.sh": 702,
+  "e10.py": 1157,
+  "e10.sh": 125,
+  "e2.py": 755,
+  "e2.sh": 645,
+  "e3.sh": 1207,
+  "e4.sh": 769,
+  "e5.sh": 541,
+  "e6.sh": 357,
+  "e7.sh": 578,
+  "e8.sh": 294,
+  "e9.py": 473,
+  "e9.sh": 184,
+  "f1.sh": 473,
+  "f2.sh": 216,
+  "fetch_bars.py": 9674,
+  "logf.py": 853,
+  "m1.sh": 294,
+  "mk_md.py": 10752,
+  "p.sh": 110,
+  "p1.sh": 145,
+  "p2.sh": 140,
+  "r1.sh": 363,
+  "slip_model.py": 20338
+ },
+ "u_cover_loo": {
+  "BIG_DOWN": 0.875,
+  "IN_WAVE": 0.7083333333333334,
+  "OUT": 0.8333333333333334,
+  "ALL": 0.7903225806451613
+ }
+}
