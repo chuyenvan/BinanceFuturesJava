@@ -22,7 +22,8 @@ import time
 from decimal import Decimal, InvalidOperation
 
 LOG = logging.getLogger('pilot_m')
-PREREG_SHA = '2a21fe35+E1+E2+E3'   # prereg 2a21fe35 + ERRATA1 c0f35f3c + ERRATA2 efc4f9c1 + ERRATA3 230efcef
+PREREG_SHA = '2a21fe35+E1+E2+E3+E4+E5'   # prereg 2a21fe35 + ERRATA1 c0f35f3c + ERRATA2 efc4f9c1 + ERRATA3 230efcef + ERRATA4 9af4f068
+#                                          + ERRATA5 (D1 nhanh legacy, docs/prereg/PREREG_PILOT_M_ERRATA5.md)
 TZ7 = dt.timezone(dt.timedelta(hours=7))
 DAT, VP, KCSK, KCD, KCDC = 'DAT', 'VI_PHAM', 'KHONG_CO_SU_KIEN', 'KHONG_CHAM_DUOC', 'KCD_CAU_TRUC'
 PRIO = {VP: 4, KCD: 3, KCDC: 2, KCSK: 1, DAT: 0}
@@ -822,6 +823,7 @@ class Item(object):
         self.n = 0
         self.viol = []
         self.kcd = []
+        self.kcdc = []      # ERRATA5 G1: su kien KCD_CAU_TRUC rieng le (khong leo thang)
         self.forced = None
         self.reason = ''
         self.extra = {}
@@ -834,6 +836,8 @@ class Item(object):
             self.viol.append(evrec(t, sym, why, raws))
         elif status == KCD:
             self.kcd.append(evrec(t, sym, why, raws))
+        elif status == KCDC:
+            self.kcdc.append(evrec(t, sym, why, raws))
 
     def force(self, status, reason):
         self.forced = status
@@ -846,6 +850,8 @@ class Item(object):
             return VP
         if self.kcd:
             return KCD
+        if self.kcdc:
+            return KCDC
         if self.n == 0:
             return KCSK
         return DAT
@@ -854,6 +860,9 @@ class Item(object):
         st = self.status()
         d = {'trang_thai': st, 'mau': self.n, 'so_vi_pham': len(self.viol), 'so_khong_cham_duoc': len(self.kcd),
              'su_kien_vi_pham': self.viol[:MAX_LIST], 'su_kien_khong_cham_duoc': self.kcd[:MAX_LIST]}
+        if self.kcdc:
+            d['so_kcd_cau_truc'] = len(self.kcdc)
+            d['su_kien_kcd_cau_truc'] = self.kcdc[:MAX_LIST]
         if self.reason:
             d['ly_do'] = self.reason
         if self.tags:
@@ -1435,23 +1444,41 @@ def chk_MT(C):
     return it
 
 
-# ------------------------------------------------------------------ M-D D1 (prereg muc 4)
+# ------------------------------------------------------------------ M-D D1 (prereg muc 4 + ERRATA5 G1)
+# ERRATA5 G1 (co che jar 55fe7e20 = c3_net1 ac508dcf): leg DCA live co 2 nguon goi C3LiveHook.onLeg
+#  - nhanh LUOI: paperDcaGrid in "[LIVE-DCA-GRID] site=.. due=[..]" / "live-only due=SYM", symbolPred=null;
+#  - nhanh LEGACY: DcaProcessor.getDCAProduction tren vi the tk chinh (DetectEntrySignal2TradeNormal :473-492 / :499-513),
+#    goi createOrderBuyRequest(.., getSymbolPred(..)) => KHONG co dong [LIVE-DCA-GRID], dong AI PASS co symbolPred so.
+#  Ca hai vao C3LiveEntry.decide: level DCA_LEVEL1 => in.dca (C3LiveHook :112-113) => gridDue(firstEntryPrice, refPx, legCount)
+#  (C3LiveEntry :238) phai dung moi toi SUBMITTED; DCA_NOT_DUE chi log DEBUG (:299-301) => khong co dong log rieng khi qua bac.
+#  Bang chung log cho nhanh legacy = dong SUBMIT DCA_LEVEL1 (:295, chi in sau :238) + (a) tinh lai dung dau vao gridDue tu
+#  ref= (= in.refPx, refSink :284) va avg leg 0 (= firstEntryPrice). Gate DCA bo symbolPred (AIRejectFilter :96 sp=null khi
+#  !predictSymbolTrade) => (e) nhanh legacy chap nhan symbolPred bat ky. Nhanh legacy khong tinh lai duoc (a) (leg ket thuc
+#  khong khop, khong co ref) => KCD_CAU_TRUC (khong VI_PHAM, khong DAT). Nhanh luoi giu nguyen (c)(e) nhu prereg + E8.
 def chk_D1(C):
     it = Item('D1')
     if state_guard(C, it, ['SUBMIT', 'FILL_EXEC', 'FILL_STREAM', 'AIPASS', 'DCAGRID', 'PXCORR']):
         return it
     xs = []
+    nh = []
     for ev in W(C, 'SUBMIT'):
         g = ev['g']
         if g[1] != 'DCA_LEVEL1':
             continue
         sym, k, t, dts = g[0], int(g[8]), ev['t'], int(g[4]) * 60000
         cl, leg = ev['cl'], ev['leg']
-        v, kc = [], []
+        v, kc, kcc = [], [], []
         raws = [ev['raw']]
         if cl is None:
             it.add(VP, t, sym, 'leg DCA khi khong co cum dang giu', raws)
             continue
+        grid = []
+        for e in C.S.by_f.get('DCAGRID', []):
+            if dts + 60000 <= e['t'] <= t:
+                gg = e['g']
+                if (gg[1] is not None and sym in [x.strip() for x in gg[1].split(',')]) or gg[2] == sym:
+                    grid.append(e)
+        legacy = not grid                                   # ERRATA5 G1
         if not (1 <= k <= 3) or k != ev['conf_before']:
             v.append('(b) legIdx=%d, so leg da xac nhan khop=%d' % (k, ev['conf_before']))
         if not ev['prev_conf']:
@@ -1460,10 +1487,14 @@ def chk_D1(C):
         avg0 = None
         if l0 is not None and l0.st == 'C':
             avg0 = l0.pxc if l0.pxc is not None else l0.avg
+        r = None
         if avg0 is None:
             v.append('(a) leg 0 chua xac nhan khop (khong co avg)')
         elif leg.st == 'X':
-            pass    # E8: leg DCA ket thuc khong khop => (a) khong ap dung, khong KCD
+            if legacy:
+                kcc.append('ERRATA5 G1: leg DCA nhanh legacy ket thuc khong khop (khong co ref) => khong tinh lai duoc buoc '
+                           'kiem bac C3LiveEntry:238 tu log')
+            # nhanh luoi: E8 - (a) khong ap dung, khong KCD
         elif leg.ref is None:
             if leg.st == 'P' and t + 300000 > C.horizon:
                 kc.append('(a) chua co dong xac nhan leg DCA (het du lieu)')
@@ -1473,27 +1504,28 @@ def chk_D1(C):
             r = leg.ref / avg0 - 1.0
             if not (r <= LEVELS[k - 1] + 1e-6):
                 v.append('(a) ref/avg0-1=%.6f > level[%d]=%s' % (r, k - 1, LEVELS[k - 1]))
-        grid = []
-        for e in C.S.by_f.get('DCAGRID', []):
-            if dts + 60000 <= e['t'] <= t:
-                gg = e['g']
-                if (gg[1] is not None and sym in [x.strip() for x in gg[1].split(',')]) or gg[2] == sym:
-                    grid.append(e)
-        if not grid:
-            v.append('(c) khong co dong [LIVE-DCA-GRID] site= due=/live-only due= co symbol trong [dts+60s;t_SUBMIT]')
-        else:
+        if grid:
             raws.append(grid[0]['raw'])
-        ps = [e for e in symidx(C, 'AIPASS', sym) if dts + 60000 <= e['t'] <= t and e['g'][2] == 'null'
-              and e['g'][1].startswith('PERFECT: 15M(')]
-        if not ps:
-            v.append('(e) khong co dong AI PASS ... PERFECT: 15M(x%) symbolPred: null trong [dts+60s;t_SUBMIT]')
+            ps = [e for e in symidx(C, 'AIPASS', sym) if dts + 60000 <= e['t'] <= t and e['g'][2] == 'null'
+                  and e['g'][1].startswith('PERFECT: 15M(')]
+            if not ps:
+                v.append('(e) khong co dong AI PASS ... PERFECT: 15M(x%) symbolPred: null trong [dts+60s;t_SUBMIT]')
         else:
+            ps = [e for e in symidx(C, 'AIPASS', sym) if dts + 60000 <= e['t'] <= t and e['g'][1].startswith('PERFECT: 15M(')]
+            if not ps:
+                v.append('(e) [ERRATA5 G1 nhanh legacy] khong co dong AI PASS ... PERFECT: 15M(x%) symbolPred: <bat ky> '
+                         'trong [dts+60s;t_SUBMIT]')
+        if ps:
             raws.append(ps[-1]['raw'])
             mm = re.search(r'15M\(([-0-9.]+)%\)', ps[-1]['g'][1])
             if mm:
                 xs.append({'t': fmt(t), 'symbol': sym, 'legIdx': k, 'x_15M_pct': flt(mm.group(1))})
-        it.add(VP if v else (KCD if kc else DAT), t, sym, '; '.join(v + kc), raws)
+        nh.append({'t': fmt(t), 'symbol': sym, 'legIdx': k, 'nhanh': 'legacy' if legacy else 'luoi',
+                   'ref_tren_avg0_tru_1': None if r is None else round(r, 6),
+                   'symbolPred_AI_PASS': ps[-1]['g'][2] if ps else None})
+        it.add(VP if v else (KCD if kc else (KCDC if kcc else DAT)), t, sym, '; '.join(v + kc + kcc), raws)
     it.extra['gia_tri_15M_leg_DCA'] = xs
+    it.extra['nhanh_leg_DCA'] = nh
     rej = [e for e in C.S.by_f.get('SKIPORD', []) if e['w'] and e['g'][1] == 'DCA_LEVEL1'
            and e['g'][2].startswith('AI REJECT')]
     it.extra['so_dong_SKIP_ORDER_DCA_REJECT'] = len(rej)
@@ -2169,7 +2201,7 @@ def render(C, items, bacs, day_bac, tool, prev_json):
     def short(it):
         s = it.status()
         if s in (KCD, KCDC):
-            return it.reason or (it.kcd[0]['ly_do'] if it.kcd else '')
+            return it.reason or (it.kcd[0]['ly_do'] if it.kcd else (it.kcdc[0]['ly_do'] if it.kcdc else ''))
         if s == VP and it.viol:
             return it.viol[0]['ly_do']
         return ''

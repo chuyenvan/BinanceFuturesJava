@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# run_mutants.py - dung lai 17 mutant SONG trong A1_PILOT_M_TOOL + 3 mutant ERRATA2 (S1, S1b, chan gio official; mutant chi kiem bang ham thuan, KHONG chay --official), chay TOAN BO pm_tests.py tren tung mutant.
+# run_mutants.py - (+3 mutant ERRATA5 E5a-c) dung lai 17 mutant SONG trong A1_PILOT_M_TOOL + 3 mutant ERRATA2 (S1, S1b, chan gio official; mutant chi kiem bang ham thuan, KHONG chay --official), chay TOAN BO pm_tests.py tren tung mutant.
 # Goi tu run_mutants.sh <thu_muc_tam>. Mutant giet = bo test FAIL (>= 1 ca). In bang mutant -> ca test giet.
 import concurrent.futures
 import logging
@@ -58,6 +58,10 @@ MUT = [
     ('Y19_bo_SFIL_khong_CLOS', [("        if cl.sfil_full is not None and clos and not any(abs(c['t'] - cl.sfil_full['t']) <= 600000 for c in clos):", "        if False:")]),
     ('Y17_UNPARSED_5pc', [("UNPARSED_MAX = 0.001 ", "UNPARSED_MAX = 0.05  ")]),
     ('Y18_K2_bo_chan_khong_parse', [("    if unp and unp > UNPARSED_MAX * (unp + len(win)):", "    if False:")]),
+    # ERRATA5 G1 (D1 nhanh legacy)
+    ('E5a_legacy_xu_nhu_luoi', [("        legacy = not grid                                   # ERRATA5 G1", "        legacy = False")]),
+    ('E5b_legacy_khong_khop_thanh_DAT', [("            if legacy:\n                kcc.append(", "            if False:\n                kcc.append(")]),
+    ('E5c_legacy_bo_kiem_AI_PASS', [("            if not ps:\n                v.append('(e) [ERRATA5 G1", "            if False:\n                v.append('(e) [ERRATA5 G1")]),
     ('M20_official_bo_chan_gio', [("    return now_ms >= ms_local((d + dt.timedelta(days=1)).isoformat() + ' 07:10')", "    return True")]),
 ]
 

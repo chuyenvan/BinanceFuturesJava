@@ -1,4 +1,4 @@
-# README_PILOT_M - bo cham hang ngay phan CHI LOG cua PREREG_PILOT_M (prereg 2a21fe35 + ERRATA1 c0f35f3c + ERRATA2 efc4f9c1 + ERRATA3 230efcef)
+# README_PILOT_M - bo cham hang ngay phan CHI LOG cua PREREG_PILOT_M (prereg 2a21fe35 + ERRATA1 c0f35f3c + ERRATA2 efc4f9c1 + ERRATA3 230efcef + ERRATA4 9af4f068 + ERRATA5)
 Trang thai: CHUA COMMIT, CHUA qua A1. Ket qua chi dung sau khi A1 duyet (prereg muc 12).
 
 ## Chay
@@ -36,7 +36,7 @@ Trang thai: CHUA COMMIT, CHUA qua A1. Ket qua chi dung sau khi A1 duyet (prereg 
 | I11 (a)(b)(c) | chk_I11 | dong 126-133 (moc = su kien dong dau tien theo E6) |
 | I12 (a)(b)(c)(d) | chk_I12 | dong 134-135; E11 |
 | M-T (A)(B) | chk_MT | muc 3 dong 138-169; E7; E13 (NA = OFF); ERRATA3 H1 (TIME-STOP / CLOS TIME_STOP_168H khi cum dang arm => VI_PHAM) |
-| M-D D1 (a)-(e) + ghi 15M | chk_D1 | muc 4 dong 192-195; E8 (leg DCA khong khop: bo (a)) |
+| M-D D1 (a)-(e) + ghi 15M | chk_D1 | muc 4 dong 192-195; E8 (leg DCA khong khop: bo (a)); ERRATA5 G1 (leg DCA nhanh legacy = khong co dong [LIVE-DCA-GRID]: bo (c), (e) chap nhan symbolPred bat ky, (a)(b)(d) giu; legacy khong co ref => KCD_CAU_TRUC; ghi `nhanh_leg_DCA`) |
 | M-S S1-S9 | chk_MS | muc 5 + E1/E5 + ERRATA2 F2 (S1 r_cap > 1,2(1+1e-6) DO; S1b (1+1e-6; 1,2(1+1e-6)] VANG TIER; S3 VANG EQ_DUOI; S5/S6 KCD_CAU_TRUC) |
 | M-X | chk_MX | muc 6 dong 235-248 |
 | K1 | chk_K1 | muc 8 dong 262-265; E12 (khung [pilot_on; +60']) |

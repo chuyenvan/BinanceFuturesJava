@@ -151,7 +151,8 @@ def heartbeat(s, d, flag='OFF', recon_skip=(), restart=None, eq_after=None, ks_e
     # cron TOM TAT moi 2 phut
     t = lo - 10 * M
     while t < lo + 24 * H:
-        kv = {'adapter': 'live', 'C3_CAPITAL': '1000', 'push': 'ON', 'latch': 'NONE', 'jar': '01cfbb43', 'khan': '0',
+        # ERRATA5: jar lay tu hang JAR cua chinh cong cu (ERRATA4 doi 01cfbb43 -> 55fe7e20 nhung fixture chua doi => 72 ca K2 do sai)
+        kv = {'adapter': 'live', 'C3_CAPITAL': '1000', 'push': 'ON', 'latch': 'NONE', 'jar': P.JAR, 'khan': '0',
               'deadman': 'OK', 'khan_canh_bao': '0'}
         if tt:
             kv.update(tt(t) or {})
@@ -337,9 +338,11 @@ def clean(o=None):
         s.add(D, L(lo + 10 * H, '[C3-LIVE-FILL] SYMBUSDT stop khop 1@1.0000 (stop=1.0000 truot=0.0)', OK, FA))
     dtsC = lo + 7 * H
     bC = dtsC // M
-    s.add(D, L(dtsC + 66000, '[LIVE-DCA-GRID] site=x due=[SYMBUSDT]', lg=DET))
+    if not o.get('no_grid'):        # ERRATA5 G1: no_grid = leg DCA nhanh legacy (khong co dong [LIVE-DCA-GRID])
+        s.add(D, L(dtsC + 66000, '[LIVE-DCA-GRID] site=x due=[SYMBUSDT]', lg=DET))
     if not o.get('no_aipass'):
-        s.add(D, L(dtsC + 66300, u'\u2705 AI PASS [SYMBUSDT] Reason: PERFECT: 15M(1.03%) symbolPred: null', lg=DET))
+        s.add(D, L(dtsC + 66300, u'\u2705 AI PASS [SYMBUSDT] Reason: PERFECT: 15M(1.03%%) symbolPred: %s'
+                   % o.get('aipass_sp', 'null'), lg=DET))
     kC = o.get('dca_k', 1)
     s.add(D, L(dtsC + 67000, '[C3-LIVE] SUBMIT SYMBUSDT DCA_LEVEL1 SUBMITTED cid=c3-SYMBUSDT-%d-%d qty=20 budget=%s legIdx=%d '
                'notional=%s U_before=%s' % (bC, kC, o.get('dca_budget', '21.675'), kC, o.get('dca_notional', '21.0'), o.get('dca_u', '0.022'))))
@@ -516,7 +519,7 @@ def main():
     for k in items:
         R.check('a_sach_%s_DAT' % k, st(j, k) == 'DAT', '%s=%s %s' % (k, st(j, k), j and json.dumps(j['muc'][k])[:400]))
     R.check('a_sach_bac_XANH', j and j['bac'] == 'XANH', j and j['bac'])
-    R.check('a_dong_dau_md', md is not None and re.match(r'^PILOT-M D=2026-11-25 cham_luc=\S+ bac=XANH prereg=2a21fe35\+E1\+E2\+E3 cong_cu=[0-9a-f]{12}\n', md) is not None)
+    R.check('a_dong_dau_md', md is not None and re.match(r'^PILOT-M D=2026-11-25 cham_luc=\S+ bac=XANH prereg=2a21fe35\+E1\+E2\+E3\+E4\+E5 cong_cu=[0-9a-f]{12}\n', md) is not None)
     R.check('a_ALGO_NEW_truoc_STOP_20ms_DAT', st(j, 'I4') == 'DAT')
     R.check('a_BIG_DOWN_leg0_ME0_DAT', st(j, 'M-E0') == 'DAT' and j['muc']['M-E0']['mau'] == 3)
     R.check('a_defer_so_giay_bo_qua_MT_DAT', st(j, 'M-T') == 'DAT' and j['muc']['M-T']['mau'] == 1)
@@ -586,6 +589,14 @@ def main():
         ('D1a_level', {'dca_ref': '1.5'}, 'D1', 'VI_PHAM', 'DO', [], True),
         ('D1e_thieu_AI_PASS', {'no_aipass': 1}, 'D1', 'VI_PHAM', 'DO', [], True),
         ('E8_D1_leg_DCA_khong_khop', {'dca_nofill': 1}, 'D1', 'DAT', None, [], True),
+        # ERRATA5 G1: leg DCA nhanh legacy (khong [LIVE-DCA-GRID], AI PASS symbolPred so) - chot bac C3LiveEntry:238
+        ('E5_D1_legacy_DAT', {'no_grid': 1, 'aipass_sp': '0.118'}, 'D1', 'DAT', None, [], True),
+        ('E5_D1_legacy_sp_null_DAT', {'no_grid': 1}, 'D1', 'DAT', None, [], True),
+        ('E5_D1_legacy_a_level_VP', {'no_grid': 1, 'aipass_sp': '0.118', 'dca_ref': '1.5'}, 'D1', 'VI_PHAM', 'DO', [], True),
+        ('E5_D1_legacy_thieu_AI_PASS_VP', {'no_grid': 1, 'no_aipass': 1}, 'D1', 'VI_PHAM', 'DO', [], True),
+        ('E5_D1_legacy_khong_khop_KCDC', {'no_grid': 1, 'aipass_sp': '0.118', 'dca_nofill': 1}, 'D1', 'KCD_CAU_TRUC', None, [], True),
+        ('E5_D1_legacy_legIdx_sai_VP', {'no_grid': 1, 'aipass_sp': '0.118', 'dca_k': 2}, 'D1', 'VI_PHAM', 'DO', [], False),
+        ('E5_D1_luoi_symbolPred_so_VP', {'aipass_sp': '0.118'}, 'D1', 'VI_PHAM', 'DO', [], True),
         ('S1_r_cap_1_0_DAT', {'sa_budget': '22.5'}, 'M-S', 'DAT', None, [], True),
         ('S1b_r_cap_1_01_VANG', {'sa_budget': '22.725'}, 'M-S', 'VI_PHAM', 'VANG', [], True),
         ('S1b_r_cap_1_1_kem_S2_DO', {'sa_budget': '24.75'}, 'M-S', 'VI_PHAM', 'DO', [], True),
@@ -659,6 +670,16 @@ def main():
             R.check('Y03_dung_1_VP_H1_cua_CLOS', len(vv) == 1 and 'H1' in vv[0]['ly_do'], vv)
         if name == 'Y05_arm_sau_due_roi_TIME_STOP' and j:
             R.check('Y05_co_VP_H1', any('H1' in v['ly_do'] for v in j['muc']['M-T']['su_kien_vi_pham']), j['muc']['M-T'])
+        if name.startswith('E5_D1_') and j:
+            nh = j['muc']['D1']['mo_ta'].get('nhanh_leg_DCA', [])
+            want = 'luoi' if 'luoi' in name else 'legacy'
+            R.check('%s_nhanh_%s' % (name, want), len(nh) == 1 and nh[0]['nhanh'] == want, nh)
+            if name == 'E5_D1_legacy_khong_khop_KCDC':
+                R.check('E5_D1_legacy_khong_khop_KCDC_bac_XANH', j['bac_muc'].get('D1') == 'XANH' and j['bac'] == 'XANH',
+                        (j['bac_muc'].get('D1'), j['bac']))
+                R.check('E5_D1_legacy_khong_khop_KCDC_co_su_kien', j['muc']['D1'].get('so_kcd_cau_truc') == 1, j['muc']['D1'])
+            if name == 'E5_D1_legacy_DAT':
+                R.check('E5_D1_legacy_DAT_ghi_15M', j['muc']['D1']['mo_ta']['gia_tri_15M_leg_DCA'][0]['x_15M_pct'] == 1.03)
         if name == 'H2_N6_luot_ssh_hong_toan_bo':
             R.check('H2_N6_dem_luot_doc_hong', j and j['muc']['K2']['mo_ta']['so_luot_doc_hong'] == 1)
         if name == 'E2_K2_1_luot_doc_hong_DAT':
