@@ -1,0 +1,1660 @@
+{
+ "KCD_CAU_TRUC_con_treo": {
+  "Q4": [
+   "K7"
+  ],
+  "can_exchangeInfo": [
+   "M-S S5",
+   "M-S S6"
+  ],
+  "can_rig_rlive_day": [
+   "M-E",
+   "I7",
+   "D4",
+   "L-S2",
+   "M-G"
+  ],
+  "can_vision_tool": [
+   "I1",
+   "I2",
+   "I5",
+   "I6",
+   "D2",
+   "D3",
+   "L-S"
+  ]
+ },
+ "SLIP_MODEL_1206_tham_chieu": {
+  "C": "max(0, -14.376 + 0.1502*vol_rel) bps",
+  "U_q08": "max(0, -2.708 + 0.3267*vol_rel) bps",
+  "commit": "571b87c6",
+  "hieu_chuan_trong_mau_62_fill": {
+   "C_kep0_TB": 30.4,
+   "IN_WAVE": {
+    "C_kep0_TB": 32.6,
+    "thuc_TB": 42.5,
+    "ti_le_le_U": 0.71
+   },
+   "U_kep0_TB": 89.6,
+   "thuc_TB": 36.3,
+   "ti_le_le_U": 0.79
+  },
+  "ngoai_mau": "chua co fill moi tu 2026-12-05 06:08 => chua kiem"
+ },
+ "bang_ngay": [
+  {
+   "ARM": 1,
+   "D": "2026-11-24",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 1,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "8bc4da418d25",
+   "cron_TOM_TAT": null,
+   "cum_dong": 1,
+   "cum_dong_luy_ke": 1,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 2,
+   "D": "2026-11-25",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 3,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "8bc4da418d25",
+   "cron_TOM_TAT": null,
+   "cum_dong": 2,
+   "cum_dong_luy_ke": 3,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 0,
+   "D": "2026-11-26",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": null,
+   "cum_dong": 0,
+   "cum_dong_luy_ke": 3,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 1,
+   "D": "2026-11-27",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 1,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": 442,
+   "cum_dong": 1,
+   "cum_dong_luy_ke": 4,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 0,
+   "D": "2026-11-28",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 4,
+   "cum_dong_luy_ke": 8,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 0,
+   "D": "2026-11-29",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 0,
+   "cum_dong_luy_ke": 8,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 0,
+   "D": "2026-11-30",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 1,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "VANG",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 0,
+   "cum_dong_luy_ke": 8,
+   "muc_VI_PHAM": [
+    "K1",
+    "K2"
+   ]
+  },
+  {
+   "ARM": 0,
+   "D": "2026-12-01",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "VANG",
+   "cong_cu": "364ee37d866e",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 0,
+   "cum_dong_luy_ke": 8,
+   "muc_VI_PHAM": [
+    "K2"
+   ]
+  },
+  {
+   "ARM": 0,
+   "D": "2026-12-02",
+   "ERROR": 0,
+   "GET_retry_OK": 3,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 0,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "XANH",
+   "cong_cu": "ca3bcd73930c",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 0,
+   "cum_dong_luy_ke": 8,
+   "muc_VI_PHAM": []
+  },
+  {
+   "ARM": 7,
+   "D": "2026-12-03",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 0,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 18,
+   "SUBMIT": 30,
+   "SUBMIT_theo_level": {
+    "PREDICT_SYMBOL_TRADE": 30
+   },
+   "bac_chinh_thuc": "VANG",
+   "cong_cu": "ca3bcd73930c",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 6,
+   "cum_dong_luy_ke": 14,
+   "muc_VI_PHAM": [
+    "M-X"
+   ]
+  },
+  {
+   "ARM": 13,
+   "D": "2026-12-04",
+   "ERROR": 0,
+   "GET_retry_OK": 0,
+   "KS_BLOCKED": 706,
+   "LATCH": 1,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 24,
+   "SUBMIT": 32,
+   "SUBMIT_theo_level": {
+    "BIG_DOWN": 8,
+    "DCA_LEVEL1": 1,
+    "PREDICT_SYMBOL_TRADE": 23
+   },
+   "bac_chinh_thuc": "DO",
+   "bac_thong_tin_ERRATA5": "VANG (D1 DAT; docs/result/pilot_m/info/D_20261204_errata5_check.md)",
+   "cong_cu": "ca3bcd73930c",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 13,
+   "cum_dong_luy_ke": 27,
+   "muc_VI_PHAM": [
+    "D1",
+    "K2",
+    "K6",
+    "M-X"
+   ]
+  },
+  {
+   "ARM": 12,
+   "D": "2026-12-05",
+   "ERROR": 14,
+   "GET_retry_OK": 2,
+   "KS_BLOCKED": 1644,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 16,
+   "SFIL": 28,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "VANG",
+   "cong_cu": "ca3bcd73930c",
+   "cron_TOM_TAT": 692,
+   "cum_dong": 13,
+   "cum_dong_luy_ke": 40,
+   "muc_VI_PHAM": [
+    "K2",
+    "K6"
+   ]
+  },
+  {
+   "ARM": 7,
+   "D": "2026-12-06",
+   "ERROR": 0,
+   "GET_retry_OK": 7,
+   "KS_BLOCKED": 24,
+   "LATCH": 0,
+   "MINUTE_INCOMPLETE": 0,
+   "OI_GUARD2": 0,
+   "SFIL": 13,
+   "SUBMIT": 0,
+   "SUBMIT_theo_level": {},
+   "bac_chinh_thuc": "VANG",
+   "cong_cu": "ca3bcd73930c",
+   "cron_TOM_TAT": 720,
+   "cum_dong": 7,
+   "cum_dong_luy_ke": 47,
+   "muc_VI_PHAM": [
+    "K2"
+   ]
+  }
+ ],
+ "cum_dong": {
+  "cum_dang_mo_luc_07_12_0700": [
+   "AKEUSDT",
+   "APEUSDT",
+   "BILLUSDT",
+   "BLURUSDT",
+   "BTWUSDT",
+   "DOSUSDT",
+   "ELSAUSDT",
+   "FIGHTUSDT",
+   "GRVTUSDT",
+   "HAEDALUSDT",
+   "HUSDT",
+   "INITUSDT",
+   "JCTUSDT",
+   "LABUSDT",
+   "MARSCOINUSDT",
+   "MEMEUSDT",
+   "PARTIUSDT",
+   "RIVERUSDT",
+   "ROBOUSDT",
+   "SPACEUSDT",
+   "WLFIUSDT",
+   "ZECUSDT"
+  ],
+  "danh_sach": [
+   {
+    "D": "2026-11-24",
+    "gio_giu": 75.48,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-11-21 11:08:07",
+    "symbol": "ZILUSDT",
+    "t": "2026-11-24 14:36:41",
+    "thu_tu": 1
+   },
+   {
+    "D": "2026-11-25",
+    "gio_giu": 106.53,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-11-21 10:45:07",
+    "symbol": "MMTUSDT",
+    "t": "2026-11-25 21:17:08",
+    "thu_tu": 2
+   },
+   {
+    "D": "2026-11-25",
+    "gio_giu": 112.77,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-11-21 11:08:15",
+    "symbol": "CFGUSDT",
+    "t": "2026-11-26 03:54:17",
+    "thu_tu": 3
+   },
+   {
+    "D": "2026-11-27",
+    "gio_giu": 151.33,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-11-21 11:08:15",
+    "symbol": "KAVAUSDT",
+    "t": "2026-11-27 18:28:11",
+    "thu_tu": 4
+   },
+   {
+    "D": "2026-11-28",
+    "gio_giu": 168.0,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TIME_STOP_168H",
+    "mo_luc": "2026-11-21 11:08:19",
+    "symbol": "BREVUSDT",
+    "t": "2026-11-28 11:08:21",
+    "thu_tu": 5
+   },
+   {
+    "D": "2026-11-28",
+    "gio_giu": 168.0,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TIME_STOP_168H",
+    "mo_luc": "2026-11-21 11:08:20",
+    "symbol": "ICNTUSDT",
+    "t": "2026-11-28 11:08:22",
+    "thu_tu": 6
+   },
+   {
+    "D": "2026-11-28",
+    "gio_giu": 168.0,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TIME_STOP_168H",
+    "mo_luc": "2026-11-21 11:08:21",
+    "symbol": "IRYSUSDT",
+    "t": "2026-11-28 11:08:22",
+    "thu_tu": 7
+   },
+   {
+    "D": "2026-11-28",
+    "gio_giu": 168.0,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TIME_STOP_168H",
+    "mo_luc": "2026-11-21 11:08:12",
+    "symbol": "SOPHUSDT",
+    "t": "2026-11-28 11:08:22",
+    "thu_tu": 8
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 0.51,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:40:07",
+    "symbol": "EVAAUSDT",
+    "t": "2026-12-03 17:10:43",
+    "thu_tu": 9
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 2.24,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:50:07",
+    "symbol": "AKEUSDT",
+    "t": "2026-12-03 19:04:43",
+    "thu_tu": 10
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 5.04,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:13",
+    "symbol": "ARIAUSDT",
+    "t": "2026-12-03 21:58:41",
+    "thu_tu": 11
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 8.29,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:57:06",
+    "symbol": "THEUSDT",
+    "t": "2026-12-04 01:14:44",
+    "thu_tu": 12
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 6.11,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 19:11:07",
+    "symbol": "REUSDT",
+    "t": "2026-12-04 01:17:48",
+    "thu_tu": 13
+   },
+   {
+    "D": "2026-12-03",
+    "gio_giu": 9.08,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 17:35:06",
+    "symbol": "EVAAUSDT",
+    "t": "2026-12-04 02:39:41",
+    "thu_tu": 14
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 11.88,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 19:11:08",
+    "symbol": "INITUSDT",
+    "t": "2026-12-04 07:03:41",
+    "thu_tu": 15
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 20.83,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:07",
+    "symbol": "PORTALUSDT",
+    "t": "2026-12-04 13:45:41",
+    "thu_tu": 16
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 21.57,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:07",
+    "symbol": "AGTUSDT",
+    "t": "2026-12-04 14:30:22",
+    "thu_tu": 17
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 23.55,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:50:06",
+    "symbol": "BULLAUSDT",
+    "t": "2026-12-04 16:22:57",
+    "thu_tu": 18
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 28.83,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:09",
+    "symbol": "MMTUSDT",
+    "t": "2026-12-04 21:46:05",
+    "thu_tu": 19
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 32.53,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:07",
+    "symbol": "BTWUSDT",
+    "t": "2026-12-05 01:27:41",
+    "thu_tu": 20
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.23,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:13",
+    "symbol": "CKBUSDT",
+    "t": "2026-12-05 05:40:18",
+    "thu_tu": 21
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.32,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:06",
+    "symbol": "EVAAUSDT",
+    "t": "2026-12-05 05:45:11",
+    "thu_tu": 22
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.37,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:08",
+    "symbol": "BTWUSDT",
+    "t": "2026-12-05 05:48:10",
+    "thu_tu": 23
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.02,
+    "level0": "BIG_DOWN",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:48:06",
+    "symbol": "LABUSDT",
+    "t": "2026-12-05 05:49:19",
+    "thu_tu": 24
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.02,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:01:09",
+    "symbol": "LYNUSDT",
+    "t": "2026-12-05 06:02:08",
+    "thu_tu": 25
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 0.05,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:01:09",
+    "symbol": "VELVETUSDT",
+    "t": "2026-12-05 06:04:21",
+    "thu_tu": 26
+   },
+   {
+    "D": "2026-12-04",
+    "gio_giu": 1.38,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:07",
+    "symbol": "BULLAUSDT",
+    "t": "2026-12-05 06:49:02",
+    "thu_tu": 27
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 1.02,
+    "level0": "BIG_DOWN",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:08:06",
+    "symbol": "BEATUSDT",
+    "t": "2026-12-05 07:09:04",
+    "thu_tu": 28
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 1.52,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:46:07",
+    "symbol": "EVAAUSDT",
+    "t": "2026-12-05 07:17:03",
+    "thu_tu": 29
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 2.07,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:10",
+    "symbol": "OUSDT",
+    "t": "2026-12-05 07:30:11",
+    "thu_tu": 30
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 2.12,
+    "level0": "BIG_DOWN",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:48:07",
+    "symbol": "BIGTIMEUSDT",
+    "t": "2026-12-05 07:55:01",
+    "thu_tu": 31
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 2.92,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:12",
+    "symbol": "AGTUSDT",
+    "t": "2026-12-05 08:21:41",
+    "thu_tu": 32
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 2.78,
+    "level0": "BIG_DOWN",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:08:06",
+    "symbol": "CFGUSDT",
+    "t": "2026-12-05 08:55:09",
+    "thu_tu": 33
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 5.04,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:07",
+    "symbol": "AIAUSDT",
+    "t": "2026-12-05 10:28:41",
+    "thu_tu": 34
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 8.05,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:42:08",
+    "symbol": "CKBUSDT",
+    "t": "2026-12-05 13:45:22",
+    "thu_tu": 35
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 8.95,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:10",
+    "symbol": "VANAUSDT",
+    "t": "2026-12-05 14:23:00",
+    "thu_tu": 36
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 11.16,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:03:07",
+    "symbol": "LYNUSDT",
+    "t": "2026-12-05 17:12:52",
+    "thu_tu": 37
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 11.44,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:01:10",
+    "symbol": "MYXUSDT",
+    "t": "2026-12-05 17:27:41",
+    "thu_tu": 38
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 19.73,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:09",
+    "symbol": "PORTALUSDT",
+    "t": "2026-12-06 01:09:58",
+    "thu_tu": 39
+   },
+   {
+    "D": "2026-12-05",
+    "gio_giu": 57.46,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:10",
+    "symbol": "PIEVERSEUSDT",
+    "t": "2026-12-06 02:23:49",
+    "thu_tu": 40
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 64.37,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:08",
+    "symbol": "EULUSDT",
+    "t": "2026-12-06 09:18:13",
+    "thu_tu": 41
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 33.58,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:12",
+    "symbol": "ARIAUSDT",
+    "t": "2026-12-06 15:00:50",
+    "thu_tu": 42
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 37.93,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:05:07",
+    "symbol": "VELVETUSDT",
+    "t": "2026-12-06 20:00:57",
+    "thu_tu": 43
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 78.62,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-03 16:56:11",
+    "symbol": "ICNTUSDT",
+    "t": "2026-12-06 23:33:14",
+    "thu_tu": 44
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 42.06,
+    "level0": "BIG_DOWN",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:49:06",
+    "symbol": "XANUSDT",
+    "t": "2026-12-06 23:52:54",
+    "thu_tu": 45
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 41.99,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 06:01:08",
+    "symbol": "PIPPINUSDT",
+    "t": "2026-12-07 00:00:41",
+    "thu_tu": 46
+   },
+   {
+    "D": "2026-12-06",
+    "gio_giu": 42.95,
+    "level0": "PREDICT_SYMBOL_TRADE",
+    "ly_do": "TRAILING_STOP",
+    "mo_luc": "2026-12-05 05:26:11",
+    "symbol": "HANAUSDT",
+    "t": "2026-12-07 00:23:26",
+    "thu_tu": 47
+   }
+  ],
+  "gio_giu_tat_ca": {
+   "max": 168.0,
+   "mean": 37.59,
+   "median": 11.44,
+   "min": 0.02,
+   "n": 47,
+   "p10": 0.35,
+   "p90": 128.19
+  },
+  "theo_ly_do": {
+   "TIME_STOP_168H": 4,
+   "TRAILING_STOP": 43
+  },
+  "toi_cum_30": {
+   "TIME_STOP_168H": 4,
+   "TRAILING_STOP": 26
+  },
+  "tong": 47
+ },
+ "do_tre_s": {
+  "FILL_sau_SUBMIT": {
+   "max": 1.77,
+   "mean": 0.61,
+   "median": 0.39,
+   "min": 0.34,
+   "n": 62,
+   "p10": 0.35,
+   "p90": 1.28
+  },
+  "SUBMIT_sau_dong_nen": {
+   "max": 13.81,
+   "mean": 8.77,
+   "median": 8.07,
+   "min": 6.33,
+   "n": 62,
+   "p10": 6.66,
+   "p90": 12.09
+  }
+ },
+ "khuyen_nghi": {
+  "dieu_kien_truoc_khi_tang": [
+   "do + mo hinh truot RA, chay lai DEV 8 seed voi chi phi vao + ra, cua khoa truoc",
+   "them fill ngoai mau (so luong dang ky truoc, co >= 1 dot sap) de kiem SLIP_MODEL",
+   "giam do tre dat lenh (8 s) - sua jar qua A1",
+   "fit lai thuoc truot hang tuan theo prereg co dinh",
+   "hoan tat cong cu Vision + rig qua A1, cham lai moi ngay tu 24/11",
+   "quy dinh truoc cach xu ly latch C2"
+  ],
+  "quyet_dinh": "owner; quyet dinh 10.000 can prereg rieng",
+  "von": "GIU 5.000; CHUA tang 10.000"
+ },
+ "leg_chi_tiet": [
+  {
+   "lat_close_s": 6.91,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 82.9,
+   "symbol": "FIGHTUSDT",
+   "t": "2026-12-03 16:40:06"
+  },
+  {
+   "lat_close_s": 7.42,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -38.8,
+   "symbol": "MEMEUSDT",
+   "t": "2026-12-03 16:40:07"
+  },
+  {
+   "lat_close_s": 7.9,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 155.4,
+   "symbol": "EVAAUSDT",
+   "t": "2026-12-03 16:40:07"
+  },
+  {
+   "lat_close_s": 6.77,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -6.0,
+   "symbol": "BULLAUSDT",
+   "t": "2026-12-03 16:50:06"
+  },
+  {
+   "lat_close_s": 7.17,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 28.1,
+   "symbol": "AKEUSDT",
+   "t": "2026-12-03 16:50:07"
+  },
+  {
+   "lat_close_s": 7.59,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -12.9,
+   "symbol": "RIVERUSDT",
+   "t": "2026-12-03 16:50:07"
+  },
+  {
+   "lat_close_s": 6.62,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -29.0,
+   "symbol": "HUSDT",
+   "t": "2026-12-03 16:56:06"
+  },
+  {
+   "lat_close_s": 7.2,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -27.3,
+   "symbol": "PORTALUSDT",
+   "t": "2026-12-03 16:56:07"
+  },
+  {
+   "lat_close_s": 7.52,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -15.3,
+   "symbol": "BTWUSDT",
+   "t": "2026-12-03 16:56:07"
+  },
+  {
+   "lat_close_s": 7.82,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 193.3,
+   "symbol": "AGTUSDT",
+   "t": "2026-12-03 16:56:07"
+  },
+  {
+   "lat_close_s": 8.16,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -13.5,
+   "symbol": "EULUSDT",
+   "t": "2026-12-03 16:56:08"
+  },
+  {
+   "lat_close_s": 8.54,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -6.8,
+   "symbol": "PARTIUSDT",
+   "t": "2026-12-03 16:56:08"
+  },
+  {
+   "lat_close_s": 8.86,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -0.0,
+   "symbol": "WLFIUSDT",
+   "t": "2026-12-03 16:56:08"
+  },
+  {
+   "lat_close_s": 9.32,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -7.4,
+   "symbol": "SPACEUSDT",
+   "t": "2026-12-03 16:56:09"
+  },
+  {
+   "lat_close_s": 9.7,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 18.7,
+   "symbol": "MMTUSDT",
+   "t": "2026-12-03 16:56:09"
+  },
+  {
+   "lat_close_s": 10.07,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -14.4,
+   "symbol": "ELSAUSDT",
+   "t": "2026-12-03 16:56:10"
+  },
+  {
+   "lat_close_s": 10.4,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -30.2,
+   "symbol": "PIEVERSEUSDT",
+   "t": "2026-12-03 16:56:10"
+  },
+  {
+   "lat_close_s": 10.71,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -43.8,
+   "symbol": "MARSCOINUSDT",
+   "t": "2026-12-03 16:56:10"
+  },
+  {
+   "lat_close_s": 11.05,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -11.7,
+   "symbol": "ICNTUSDT",
+   "t": "2026-12-03 16:56:11"
+  },
+  {
+   "lat_close_s": 11.66,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -59.2,
+   "symbol": "BILLUSDT",
+   "t": "2026-12-03 16:56:11"
+  },
+  {
+   "lat_close_s": 12.14,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -9.5,
+   "symbol": "GRVTUSDT",
+   "t": "2026-12-03 16:56:12"
+  },
+  {
+   "lat_close_s": 12.62,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -30.5,
+   "symbol": "HAEDALUSDT",
+   "t": "2026-12-03 16:56:12"
+  },
+  {
+   "lat_close_s": 13.4,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -18.4,
+   "symbol": "ARIAUSDT",
+   "t": "2026-12-03 16:56:13"
+  },
+  {
+   "lat_close_s": 13.81,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -67.2,
+   "symbol": "BLURUSDT",
+   "t": "2026-12-03 16:56:13"
+  },
+  {
+   "lat_close_s": 6.77,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -0.0,
+   "symbol": "THEUSDT",
+   "t": "2026-12-03 16:57:06"
+  },
+  {
+   "lat_close_s": 6.84,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -3.6,
+   "symbol": "ROBOUSDT",
+   "t": "2026-12-03 17:01:06"
+  },
+  {
+   "lat_close_s": 6.81,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 140.5,
+   "symbol": "EVAAUSDT",
+   "t": "2026-12-03 17:35:06"
+  },
+  {
+   "lat_close_s": 7.49,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 12.2,
+   "symbol": "AKEUSDT",
+   "t": "2026-12-03 19:11:07"
+  },
+  {
+   "lat_close_s": 7.98,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 33.2,
+   "symbol": "REUSDT",
+   "t": "2026-12-03 19:11:07"
+  },
+  {
+   "lat_close_s": 8.44,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -4.7,
+   "symbol": "INITUSDT",
+   "t": "2026-12-03 19:11:08"
+  },
+  {
+   "lat_close_s": 6.81,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -13.1,
+   "symbol": "EVAAUSDT",
+   "t": "2026-12-05 05:26:06"
+  },
+  {
+   "lat_close_s": 7.33,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 3.9,
+   "symbol": "BULLAUSDT",
+   "t": "2026-12-05 05:26:07"
+  },
+  {
+   "lat_close_s": 7.86,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 33.4,
+   "symbol": "AIAUSDT",
+   "t": "2026-12-05 05:26:07"
+  },
+  {
+   "lat_close_s": 8.36,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 75.2,
+   "symbol": "BTWUSDT",
+   "t": "2026-12-05 05:26:08"
+  },
+  {
+   "lat_close_s": 9.07,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 0.2,
+   "symbol": "DOSUSDT",
+   "t": "2026-12-05 05:26:09"
+  },
+  {
+   "lat_close_s": 9.49,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 24.1,
+   "symbol": "APEUSDT",
+   "t": "2026-12-05 05:26:09"
+  },
+  {
+   "lat_close_s": 9.92,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -11.3,
+   "symbol": "PORTALUSDT",
+   "t": "2026-12-05 05:26:09"
+  },
+  {
+   "lat_close_s": 10.37,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -66.3,
+   "symbol": "VANAUSDT",
+   "t": "2026-12-05 05:26:10"
+  },
+  {
+   "lat_close_s": 10.86,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 0.0,
+   "symbol": "OUSDT",
+   "t": "2026-12-05 05:26:10"
+  },
+  {
+   "lat_close_s": 11.67,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 17.3,
+   "symbol": "HANAUSDT",
+   "t": "2026-12-05 05:26:11"
+  },
+  {
+   "lat_close_s": 12.29,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -0.0,
+   "symbol": "AGTUSDT",
+   "t": "2026-12-05 05:26:12"
+  },
+  {
+   "lat_close_s": 12.88,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 3.5,
+   "symbol": "ARIAUSDT",
+   "t": "2026-12-05 05:26:12"
+  },
+  {
+   "lat_close_s": 13.4,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -1.0,
+   "symbol": "CKBUSDT",
+   "t": "2026-12-05 05:26:13"
+  },
+  {
+   "lat_close_s": 8.4,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -5.0,
+   "symbol": "CKBUSDT",
+   "t": "2026-12-05 05:42:08"
+  },
+  {
+   "lat_close_s": 7.63,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": -17.0,
+   "symbol": "EVAAUSDT",
+   "t": "2026-12-05 05:46:07"
+  },
+  {
+   "lat_close_s": 6.33,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 7.3,
+   "symbol": "ZECUSDT",
+   "t": "2026-12-05 05:47:06"
+  },
+  {
+   "lat_close_s": 6.52,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": -23.5,
+   "symbol": "INITUSDT",
+   "t": "2026-12-05 05:47:06"
+  },
+  {
+   "lat_close_s": 6.65,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 526.0,
+   "symbol": "LABUSDT",
+   "t": "2026-12-05 05:48:06"
+  },
+  {
+   "lat_close_s": 7.05,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 29.9,
+   "symbol": "BIGTIMEUSDT",
+   "t": "2026-12-05 05:48:07"
+  },
+  {
+   "lat_close_s": 6.54,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 178.3,
+   "symbol": "XANUSDT",
+   "t": "2026-12-05 05:49:06"
+  },
+  {
+   "lat_close_s": 7.0,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": -128.2,
+   "symbol": "BTWUSDT",
+   "t": "2026-12-05 05:49:06"
+  },
+  {
+   "lat_close_s": 6.59,
+   "legIdx": 1,
+   "level": "DCA_LEVEL1",
+   "s_in_bps": 46.6,
+   "symbol": "HUSDT",
+   "t": "2026-12-05 05:50:06"
+  },
+  {
+   "lat_close_s": 7.68,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 36.6,
+   "symbol": "LABUSDT",
+   "t": "2026-12-05 06:01:07"
+  },
+  {
+   "lat_close_s": 8.23,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 32.1,
+   "symbol": "PIPPINUSDT",
+   "t": "2026-12-05 06:01:08"
+  },
+  {
+   "lat_close_s": 9.06,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 23.9,
+   "symbol": "VELVETUSDT",
+   "t": "2026-12-05 06:01:09"
+  },
+  {
+   "lat_close_s": 9.51,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 101.9,
+   "symbol": "LYNUSDT",
+   "t": "2026-12-05 06:01:09"
+  },
+  {
+   "lat_close_s": 9.85,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 231.4,
+   "symbol": "JCTUSDT",
+   "t": "2026-12-05 06:01:09"
+  },
+  {
+   "lat_close_s": 10.14,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 48.9,
+   "symbol": "MYXUSDT",
+   "t": "2026-12-05 06:01:10"
+  },
+  {
+   "lat_close_s": 7.76,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 83.5,
+   "symbol": "LYNUSDT",
+   "t": "2026-12-05 06:03:07"
+  },
+  {
+   "lat_close_s": 7.38,
+   "legIdx": 0,
+   "level": "PREDICT_SYMBOL_TRADE",
+   "s_in_bps": 370.5,
+   "symbol": "VELVETUSDT",
+   "t": "2026-12-05 06:05:07"
+  },
+  {
+   "lat_close_s": 6.55,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 55.8,
+   "symbol": "CFGUSDT",
+   "t": "2026-12-05 06:08:06"
+  },
+  {
+   "lat_close_s": 6.97,
+   "legIdx": 0,
+   "level": "BIG_DOWN",
+   "s_in_bps": 370.7,
+   "symbol": "BEATUSDT",
+   "t": "2026-12-05 06:08:06"
+  }
+ ],
+ "mo_ta_dd_khong_cham": {
+  "dd_cuoi_06_12": -0.0184,
+  "dd_min": -0.0552
+ },
+ "moc_R1": {
+  "cum_thu_30": {
+   "D": "2026-12-05",
+   "gio_giu": 2.07,
+   "level0": "PREDICT_SYMBOL_TRADE",
+   "ly_do": "TRAILING_STOP",
+   "mo_luc": "2026-12-05 05:26:10",
+   "so_leg_dca_log": 0,
+   "symbol": "OUSDT",
+   "t": "2026-12-05 07:30:11",
+   "thu_tu": 30
+  },
+  "pham_vi_bao_cao": "D=2026-11-24..2026-12-06 (13 ngay da cham chinh thuc)",
+  "quy_tac": "cum dong thu 30 tinh tu 2026-11-24 07:00 hoac 2026-12-08 07:00, cai nao truoc (prereg muc 7)"
+ },
+ "nguon": {
+  "cua_so": [
+   "2026-11-24 07:00:00",
+   "2026-12-07 07:00:00"
+  ],
+  "log": [
+   "full.log@1796606580_154739493.gz"
+  ],
+  "script": "docs/result/pilot_m/R1/r1_agg.py",
+  "so_dong_cua_so": 534713
+ },
+ "phat_hien": [
+  {
+   "id": "F1",
+   "mo_ta": "truot ra trailing TB +63 bps/lan khop (median +24, ngay sap median +93, max +403); khong co trong sim (0.67 bps) va SLIP_MODEL",
+   "muc": "CAO"
+  },
+  {
+   "id": "F2",
+   "mo_ta": "truot vao khi sap BIG_DOWN TB +127, 3 leg > 250 => latch C2; tre SUBMIT sau dong nen median 8.07 s",
+   "muc": "CAO"
+  },
+  {
+   "id": "F3",
+   "mo_ta": "loi so sanh live<->backtest (M-E/M-G/Vision) chua lam",
+   "muc": "CAO"
+  },
+  {
+   "id": "F4",
+   "mo_ta": "dot 32 leg/42 phut, U 0.25->0.47 (dung thiet ke, ~p94 DEV)",
+   "muc": "TRUNG_BINH"
+  },
+  {
+   "id": "F5",
+   "mo_ta": "C2 kha nang ban lai o cu sap ke (DEV proxy 2.7-3.7 ngay/nam; U 6.2)",
+   "muc": "TRUNG_BINH"
+  },
+  {
+   "id": "F6",
+   "mo_ta": "oi_feat lo 1 luot gio => vuot 120 phut; nguyen nhan goc chua ro",
+   "muc": "TRUNG_BINH_THAP"
+  },
+  {
+   "id": "F7",
+   "mo_ta": "giam sat Oracle gian doan 58 phut 05/12 do thao tac agent ghi de crontab",
+   "muc": "TRUNG_BINH"
+  },
+  {
+   "id": "F8",
+   "mo_ta": "D1 bao sai leg DCA nhanh legacy => ERRATA5 + cong cu v7",
+   "muc": "THAP"
+  },
+  {
+   "id": "F9",
+   "mo_ta": "so giay ShadowBookC3 nhan DCA khong kiem bac (DetectEntrySignal2TradeNormal.java:1396-1400) - chi parity",
+   "muc": "THAP"
+  },
+  {
+   "id": "F10",
+   "mo_ta": "cong cu cat danh sach vi pham o 200 su kien",
+   "muc": "THAP"
+  }
+ ],
+ "prereg": "2a21fe35+E1+E2+E3+E4 (ERRATA5 ap tu D=2026-12-07)",
+ "so_SUBMIT": 62,
+ "so_khop": 62,
+ "su_kien": {
+  "A40_equity_null": 7,
+  "C2_CLEAR": "2026-12-06 05:48:15 n_slip_win=2/3",
+  "C2_WARN_duy_nhat": [
+   {
+    "adverse_bps": 193.0,
+    "symbol": "AGTUSDT",
+    "t": "2026-12-03 16:56:08"
+   },
+   {
+    "adverse_bps": 526.0,
+    "symbol": "LABUSDT",
+    "t": "2026-12-05 05:48:07"
+   },
+   {
+    "adverse_bps": 178.0,
+    "symbol": "XANUSDT",
+    "t": "2026-12-05 05:49:06"
+   },
+   {
+    "adverse_bps": 231.0,
+    "symbol": "JCTUSDT",
+    "t": "2026-12-05 06:01:10"
+   },
+   {
+    "adverse_bps": 371.0,
+    "symbol": "VELVETUSDT",
+    "t": "2026-12-05 06:05:07"
+   },
+   {
+    "adverse_bps": 371.0,
+    "symbol": "BEATUSDT",
+    "t": "2026-12-05 06:08:07"
+   }
+  ],
+  "KILLSW_RESET_owner": "2026-12-06 22:21:52 NO_NEW_ENTRY[C2] => NONE",
+  "LATCH": [
+   "2026-12-05 06:08:07 [KILLSW] LATCH action=NO_NEW_ENTRY (truoc NONE) code=C2 codes=[C2] detail=BEATUSDT BUY adverse=0.0371 n_slip_win=3/3 win_h=24 | dung mo moi, van quan ly vi the; chi owner mo lai bang ops/killsw_reset.sh"
+  ],
+  "OI_GUARD2": {
+   "2026-12-05": {
+    "cuoi": [
+     "2026-12-05 09:35:06",
+     134
+    ],
+    "dau": [
+     "2026-12-05 09:22:06",
+     121
+    ],
+    "n": 16
+   }
+  },
+  "cron_khoang_trong_gt_10p": [
+   {
+    "den": "2026-12-05 21:52:12",
+    "phut": 58.0,
+    "tu": "2026-12-05 20:54:10"
+   }
+  ],
+  "cum_dong_trong_latch": 17,
+  "doi_jar": "2026-11-30 21:44 HOTFIX-NET1 55fe7e20"
+ },
+ "ten": "PILOT-M-R1",
+ "truot_ra_time_stop_bps": {
+  "max": 6.38,
+  "mean": 1.39,
+  "median": 0.45,
+  "min": -1.7,
+  "n": 4,
+  "p10": -1.19,
+  "p90": 4.74
+ },
+ "truot_ra_trailing_bps": {
+  "so_SFIL_gt_100": 22,
+  "so_SFIL_gt_250": 4,
+  "tat_ca": {
+   "max": 402.6,
+   "mean": 63.16,
+   "median": 24.0,
+   "min": -100.8,
+   "n": 88,
+   "p10": 0.0,
+   "p90": 173.41
+  },
+  "theo_ngay": {
+   "2026-11-24": {
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   "2026-11-25": {
+    "max": 87.2,
+    "mean": 60.57,
+    "median": 87.2,
+    "min": 7.3,
+    "n": 3,
+    "p10": 23.28,
+    "p90": 87.2
+   },
+   "2026-11-27": {
+    "max": 11.1,
+    "mean": 11.1,
+    "median": 11.1,
+    "min": 11.1,
+    "n": 1,
+    "p10": 11.1,
+    "p90": 11.1
+   },
+   "2026-12-03": {
+    "max": 144.1,
+    "mean": 42.92,
+    "median": 10.4,
+    "min": -100.8,
+    "n": 18,
+    "p10": -27.34,
+    "p90": 143.52
+   },
+   "2026-12-04": {
+    "max": 402.6,
+    "mean": 138.31,
+    "median": 93.2,
+    "min": 1.8,
+    "n": 24,
+    "p10": 16.16,
+    "p90": 321.41
+   },
+   "2026-12-05": {
+    "max": 135.4,
+    "mean": 36.32,
+    "median": 21.2,
+    "min": -13.8,
+    "n": 28,
+    "p10": 0.0,
+    "p90": 129.04
+   },
+   "2026-12-06": {
+    "max": 72.1,
+    "mean": 19.73,
+    "median": 10.0,
+    "min": -8.1,
+    "n": 13,
+    "p10": -8.1,
+    "p90": 72.1
+   }
+  }
+ },
+ "truot_vao_bps": {
+  "so_leg_gt_170": 6,
+  "so_leg_gt_250": 3,
+  "tat_ca": {
+   "max": 525.99,
+   "mean": 36.28,
+   "median": 0.0,
+   "min": -128.17,
+   "n": 62,
+   "p10": -30.49,
+   "p90": 153.88
+  },
+  "theo_level": {
+   "BIG_DOWN": {
+    "max": 525.99,
+    "mean": 127.04,
+    "median": 42.85,
+    "min": -128.17,
+    "n": 8,
+    "p10": -54.92,
+    "p90": 417.28
+   },
+   "DCA_LEVEL1": {
+    "max": 46.59,
+    "mean": 46.59,
+    "median": 46.59,
+    "min": 46.59,
+    "n": 1,
+    "p10": 46.59,
+    "p90": 46.59
+   },
+   "PREDICT_SYMBOL_TRADE": {
+    "max": 370.52,
+    "mean": 22.39,
+    "median": -0.0,
+    "min": -67.22,
+    "n": 53,
+    "p10": -30.46,
+    "p90": 98.19
+   }
+  },
+  "theo_ngay": {
+   "2026-12-03": {
+    "max": 193.34,
+    "mean": 7.14,
+    "median": -8.48,
+    "min": -67.22,
+    "n": 30,
+    "p10": -39.35,
+    "p90": 88.64
+   },
+   "2026-12-04": {
+    "max": 525.99,
+    "mean": 63.61,
+    "median": 24.0,
+    "min": -128.17,
+    "n": 32,
+    "p10": -16.58,
+    "p90": 226.12
+   }
+  }
+ }
+}
